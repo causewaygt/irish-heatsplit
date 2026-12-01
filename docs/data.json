@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-11-30T15:36:19+00:00",
+ "built_utc": "2026-12-01T22:43:20+00:00",
  "derived": {
   "anchor_epoch": 8,
   "calibration": {
@@ -59,7 +59,7 @@
     "refrigeration": 2.3
    },
    "reject_vs_island_residential_pct": 59.8,
-   "stranded_summer_pct": 42.0
+   "stranded_summer_pct": 42.1
   },
   "cooling_tiers": {
    "activity_total_gwh": 6514,
@@ -3901,11 +3901,11 @@
        "claim": "Heat rivals transport as the largest energy service the Republic of Ireland buys.",
        "n": 1,
        "to": "cost",
-       "unit": "on 25.4 TWh",
+       "unit": "on 25.3 TWh",
        "v": "\u20ac3.9bn"
       },
       {
-       "body": "Per kWh delivered over the same twelve months, geothermal heat 6.6c against 13.5c for an air-source heat pump network. Clean heat from a source that does not cool when the weather does.",
+       "body": "Per kWh delivered over the same twelve months, geothermal heat 6.6c against 13.4c for an air-source heat pump network. Clean heat from a source that does not cool when the weather does.",
        "claim": "Geothermal heat is cheaper than air-source heat, not just cleaner.",
        "n": 2,
        "to": "cost",
@@ -3951,36 +3951,18 @@
   "gas_calibration": {
    "anchor_annual_space_heat_gwh": 5999.0,
    "gate": "0.90-1.10",
-   "implied_annual_space_heat_gwh": 3851.0,
+   "implied_annual_space_heat_gwh": 3835.0,
    "note": "Scopes differ: the regression sees distribution-metered gas; the anchor is the whole buildings-gas estimate. The ratio measures the difference and is published either way. A ratio below one is expected - much of services-sector gas is daily-metered and outside the NDM series the regression sees.",
    "ratio": 0.64,
    "within_gate": false
   },
   "gas_window": {
-   "days": 232,
+   "days": 236,
    "from": "2026-04-08",
-   "to": "2026-11-25"
+   "to": "2026-11-29"
   },
   "grid_views": {
    "daily": [
-    {
-     "air_source": 39,
-     "demand_mw": 4818,
-     "geothermal_network": 28,
-     "ground_source": 57,
-     "heat_mw": 1356,
-     "t": "2026-09-01",
-     "temp_c": 15.9
-    },
-    {
-     "air_source": 25,
-     "demand_mw": 4888,
-     "geothermal_network": 20,
-     "ground_source": 42,
-     "heat_mw": 980,
-     "t": "2026-09-02",
-     "temp_c": 17.7
-    },
     {
      "air_source": 26,
      "demand_mw": 4908,
@@ -4018,11 +4000,11 @@
      "temp_c": 18.0
     },
     {
-     "air_source": 50,
+     "air_source": 49,
      "demand_mw": 4777,
      "geothermal_network": 33,
      "ground_source": 68,
-     "heat_mw": 1608,
+     "heat_mw": 1607,
      "t": "2026-09-07",
      "temp_c": 14.7
     },
@@ -4031,7 +4013,7 @@
      "demand_mw": 4670,
      "geothermal_network": 49,
      "ground_source": 100,
-     "heat_mw": 2360,
+     "heat_mw": 2359,
      "t": "2026-09-08",
      "temp_c": 13.3
     },
@@ -4040,7 +4022,7 @@
      "demand_mw": 4884,
      "geothermal_network": 49,
      "ground_source": 100,
-     "heat_mw": 2356,
+     "heat_mw": 2355,
      "t": "2026-09-09",
      "temp_c": 13.3
     },
@@ -4103,16 +4085,16 @@
      "demand_mw": 4854,
      "geothermal_network": 42,
      "ground_source": 85,
-     "heat_mw": 2017,
+     "heat_mw": 2016,
      "t": "2026-09-16",
      "temp_c": 13.8
     },
     {
-     "air_source": 69,
+     "air_source": 68,
      "demand_mw": 4779,
      "geothermal_network": 43,
      "ground_source": 89,
-     "heat_mw": 2105,
+     "heat_mw": 2104,
      "t": "2026-09-17",
      "temp_c": 13.6
     },
@@ -4121,7 +4103,7 @@
      "demand_mw": 4975,
      "geothermal_network": 39,
      "ground_source": 81,
-     "heat_mw": 1907,
+     "heat_mw": 1906,
      "t": "2026-09-18",
      "temp_c": 14.4
     },
@@ -4184,7 +4166,7 @@
      "demand_mw": 4816,
      "geothermal_network": 42,
      "ground_source": 85,
-     "heat_mw": 2013,
+     "heat_mw": 2012,
      "t": "2026-09-25",
      "temp_c": 13.9
     },
@@ -4193,7 +4175,7 @@
      "demand_mw": 4417,
      "geothermal_network": 37,
      "ground_source": 77,
-     "heat_mw": 1807,
+     "heat_mw": 1806,
      "t": "2026-09-26",
      "temp_c": 14.7
     },
@@ -4202,7 +4184,7 @@
      "demand_mw": 4375,
      "geothermal_network": 45,
      "ground_source": 92,
-     "heat_mw": 2162,
+     "heat_mw": 2161,
      "t": "2026-09-27",
      "temp_c": 13.5
     },
@@ -4211,7 +4193,7 @@
      "demand_mw": 4744,
      "geothermal_network": 64,
      "ground_source": 131,
-     "heat_mw": 3095,
+     "heat_mw": 3094,
      "t": "2026-09-28",
      "temp_c": 12.1
     },
@@ -4238,7 +4220,7 @@
      "demand_mw": 4856,
      "geothermal_network": 54,
      "ground_source": 110,
-     "heat_mw": 2594,
+     "heat_mw": 2593,
      "t": "2026-10-01",
      "temp_c": 12.9
     },
@@ -4256,7 +4238,7 @@
      "demand_mw": 4550,
      "geothermal_network": 73,
      "ground_source": 150,
-     "heat_mw": 3547,
+     "heat_mw": 3545,
      "t": "2026-10-03",
      "temp_c": 11.3
     },
@@ -4265,7 +4247,7 @@
      "demand_mw": 4517,
      "geothermal_network": 39,
      "ground_source": 79,
-     "heat_mw": 1875,
+     "heat_mw": 1874,
      "t": "2026-10-04",
      "temp_c": 14.8
     },
@@ -4283,16 +4265,16 @@
      "demand_mw": 5195,
      "geothermal_network": 60,
      "ground_source": 123,
-     "heat_mw": 2896,
+     "heat_mw": 2895,
      "t": "2026-10-06",
      "temp_c": 12.4
     },
     {
-     "air_source": 185,
+     "air_source": 184,
      "demand_mw": 4990,
      "geothermal_network": 97,
      "ground_source": 199,
-     "heat_mw": 4690,
+     "heat_mw": 4688,
      "t": "2026-10-07",
      "temp_c": 9.5
     },
@@ -4301,7 +4283,7 @@
      "demand_mw": 5229,
      "geothermal_network": 84,
      "ground_source": 173,
-     "heat_mw": 4080,
+     "heat_mw": 4078,
      "t": "2026-10-08",
      "temp_c": 10.5
     },
@@ -4310,7 +4292,7 @@
      "demand_mw": 4902,
      "geothermal_network": 51,
      "ground_source": 104,
-     "heat_mw": 2457,
+     "heat_mw": 2456,
      "t": "2026-10-09",
      "temp_c": 13.1
     },
@@ -4319,7 +4301,7 @@
      "demand_mw": 4624,
      "geothermal_network": 83,
      "ground_source": 171,
-     "heat_mw": 4036,
+     "heat_mw": 4034,
      "t": "2026-10-10",
      "temp_c": 10.6
     },
@@ -4328,7 +4310,7 @@
      "demand_mw": 4630,
      "geothermal_network": 74,
      "ground_source": 152,
-     "heat_mw": 3581,
+     "heat_mw": 3579,
      "t": "2026-10-11",
      "temp_c": 11.3
     },
@@ -4345,8 +4327,8 @@
      "air_source": 79,
      "demand_mw": 4922,
      "geothermal_network": 49,
-     "ground_source": 102,
-     "heat_mw": 2395,
+     "ground_source": 101,
+     "heat_mw": 2394,
      "t": "2026-10-13",
      "temp_c": 13.3
     },
@@ -4364,7 +4346,7 @@
      "demand_mw": 5225,
      "geothermal_network": 60,
      "ground_source": 123,
-     "heat_mw": 2898,
+     "heat_mw": 2897,
      "t": "2026-10-15",
      "temp_c": 12.4
     },
@@ -4373,7 +4355,7 @@
      "demand_mw": 5027,
      "geothermal_network": 101,
      "ground_source": 206,
-     "heat_mw": 4871,
+     "heat_mw": 4869,
      "t": "2026-10-16",
      "temp_c": 9.2
     },
@@ -4382,7 +4364,7 @@
      "demand_mw": 4812,
      "geothermal_network": 119,
      "ground_source": 243,
-     "heat_mw": 5744,
+     "heat_mw": 5741,
      "t": "2026-10-17",
      "temp_c": 7.9
     },
@@ -4391,7 +4373,7 @@
      "demand_mw": 4747,
      "geothermal_network": 128,
      "ground_source": 262,
-     "heat_mw": 6183,
+     "heat_mw": 6180,
      "t": "2026-10-18",
      "temp_c": 7.2
     },
@@ -4399,8 +4381,8 @@
      "air_source": 212,
      "demand_mw": 5392,
      "geothermal_network": 107,
-     "ground_source": 221,
-     "heat_mw": 5204,
+     "ground_source": 220,
+     "heat_mw": 5201,
      "t": "2026-10-19",
      "temp_c": 8.7
     },
@@ -4409,7 +4391,7 @@
      "demand_mw": 5268,
      "geothermal_network": 76,
      "ground_source": 157,
-     "heat_mw": 3704,
+     "heat_mw": 3702,
      "t": "2026-10-20",
      "temp_c": 11.1
     },
@@ -4418,7 +4400,7 @@
      "demand_mw": 5326,
      "geothermal_network": 108,
      "ground_source": 222,
-     "heat_mw": 5233,
+     "heat_mw": 5231,
      "t": "2026-10-21",
      "temp_c": 8.7
     },
@@ -4427,7 +4409,7 @@
      "demand_mw": 5405,
      "geothermal_network": 112,
      "ground_source": 229,
-     "heat_mw": 5406,
+     "heat_mw": 5403,
      "t": "2026-10-22",
      "temp_c": 8.4
     },
@@ -4435,8 +4417,8 @@
      "air_source": 237,
      "demand_mw": 5266,
      "geothermal_network": 117,
-     "ground_source": 240,
-     "heat_mw": 5651,
+     "ground_source": 239,
+     "heat_mw": 5648,
      "t": "2026-10-23",
      "temp_c": 8.0
     },
@@ -4445,7 +4427,7 @@
      "demand_mw": 5028,
      "geothermal_network": 94,
      "ground_source": 192,
-     "heat_mw": 4539,
+     "heat_mw": 4536,
      "t": "2026-10-24",
      "temp_c": 9.8
     },
@@ -4454,7 +4436,7 @@
      "demand_mw": 4623,
      "geothermal_network": 105,
      "ground_source": 215,
-     "heat_mw": 5064,
+     "heat_mw": 5062,
      "t": "2026-10-25",
      "temp_c": 8.9
     },
@@ -4463,7 +4445,7 @@
      "demand_mw": 4949,
      "geothermal_network": 53,
      "ground_source": 108,
-     "heat_mw": 2549,
+     "heat_mw": 2548,
      "t": "2026-10-26",
      "temp_c": 13.1
     },
@@ -4472,7 +4454,7 @@
      "demand_mw": 5142,
      "geothermal_network": 89,
      "ground_source": 183,
-     "heat_mw": 4326,
+     "heat_mw": 4323,
      "t": "2026-10-27",
      "temp_c": 10.1
     },
@@ -4481,7 +4463,7 @@
      "demand_mw": 5313,
      "geothermal_network": 63,
      "ground_source": 128,
-     "heat_mw": 3030,
+     "heat_mw": 3029,
      "t": "2026-10-28",
      "temp_c": 12.2
     },
@@ -4490,7 +4472,7 @@
      "demand_mw": 5232,
      "geothermal_network": 60,
      "ground_source": 124,
-     "heat_mw": 2921,
+     "heat_mw": 2920,
      "t": "2026-10-29",
      "temp_c": 12.3
     },
@@ -4508,7 +4490,7 @@
      "demand_mw": 4814,
      "geothermal_network": 69,
      "ground_source": 141,
-     "heat_mw": 3320,
+     "heat_mw": 3318,
      "t": "2026-10-31",
      "temp_c": 11.7
     },
@@ -4517,7 +4499,7 @@
      "demand_mw": 4664,
      "geothermal_network": 100,
      "ground_source": 205,
-     "heat_mw": 4838,
+     "heat_mw": 4836,
      "t": "2026-11-01",
      "temp_c": 9.3
     },
@@ -4526,7 +4508,7 @@
      "demand_mw": 5325,
      "geothermal_network": 109,
      "ground_source": 224,
-     "heat_mw": 5293,
+     "heat_mw": 5290,
      "t": "2026-11-02",
      "temp_c": 8.6
     },
@@ -4535,7 +4517,7 @@
      "demand_mw": 5636,
      "geothermal_network": 105,
      "ground_source": 216,
-     "heat_mw": 5099,
+     "heat_mw": 5096,
      "t": "2026-11-03",
      "temp_c": 8.9
     },
@@ -4544,7 +4526,7 @@
      "demand_mw": 5512,
      "geothermal_network": 95,
      "ground_source": 194,
-     "heat_mw": 4588,
+     "heat_mw": 4586,
      "t": "2026-11-04",
      "temp_c": 9.7
     },
@@ -4553,7 +4535,7 @@
      "demand_mw": 5567,
      "geothermal_network": 99,
      "ground_source": 202,
-     "heat_mw": 4777,
+     "heat_mw": 4775,
      "t": "2026-11-05",
      "temp_c": 9.4
     },
@@ -4562,7 +4544,7 @@
      "demand_mw": 5605,
      "geothermal_network": 104,
      "ground_source": 213,
-     "heat_mw": 5018,
+     "heat_mw": 5016,
      "t": "2026-11-06",
      "temp_c": 9.0
     },
@@ -4570,8 +4552,8 @@
      "air_source": 244,
      "demand_mw": 5233,
      "geothermal_network": 119,
-     "ground_source": 245,
-     "heat_mw": 5770,
+     "ground_source": 244,
+     "heat_mw": 5767,
      "t": "2026-11-07",
      "temp_c": 7.8
     },
@@ -4580,7 +4562,7 @@
      "demand_mw": 5086,
      "geothermal_network": 137,
      "ground_source": 280,
-     "heat_mw": 6617,
+     "heat_mw": 6614,
      "t": "2026-11-08",
      "temp_c": 6.5
     },
@@ -4589,7 +4571,7 @@
      "demand_mw": 5478,
      "geothermal_network": 112,
      "ground_source": 229,
-     "heat_mw": 5410,
+     "heat_mw": 5407,
      "t": "2026-11-09",
      "temp_c": 8.4
     },
@@ -4598,7 +4580,7 @@
      "demand_mw": 5671,
      "geothermal_network": 110,
      "ground_source": 225,
-     "heat_mw": 5316,
+     "heat_mw": 5314,
      "t": "2026-11-10",
      "temp_c": 8.5
     },
@@ -4607,7 +4589,7 @@
      "demand_mw": 5639,
      "geothermal_network": 117,
      "ground_source": 241,
-     "heat_mw": 5685,
+     "heat_mw": 5682,
      "t": "2026-11-11",
      "temp_c": 7.9
     },
@@ -4616,25 +4598,25 @@
      "demand_mw": 5655,
      "geothermal_network": 144,
      "ground_source": 295,
-     "heat_mw": 6967,
+     "heat_mw": 6963,
      "t": "2026-11-12",
      "temp_c": 5.9
     },
     {
-     "air_source": 466,
+     "air_source": 465,
      "demand_mw": 5812,
      "geothermal_network": 173,
      "ground_source": 355,
-     "heat_mw": 8375,
+     "heat_mw": 8370,
      "t": "2026-11-13",
      "temp_c": 3.7
     },
     {
      "air_source": 220,
      "demand_mw": 5243,
-     "geothermal_network": 111,
+     "geothermal_network": 110,
      "ground_source": 227,
-     "heat_mw": 5350,
+     "heat_mw": 5347,
      "t": "2026-11-14",
      "temp_c": 8.5
     },
@@ -4643,7 +4625,7 @@
      "demand_mw": 5126,
      "geothermal_network": 121,
      "ground_source": 249,
-     "heat_mw": 5876,
+     "heat_mw": 5873,
      "t": "2026-11-15",
      "temp_c": 7.6
     },
@@ -4652,25 +4634,25 @@
      "demand_mw": 5909,
      "geothermal_network": 167,
      "ground_source": 343,
-     "heat_mw": 8089,
+     "heat_mw": 8084,
      "t": "2026-11-16",
      "temp_c": 4.1
     },
     {
-     "air_source": 211,
+     "air_source": 210,
      "demand_mw": 5751,
      "geothermal_network": 107,
      "ground_source": 219,
-     "heat_mw": 5178,
+     "heat_mw": 5176,
      "t": "2026-11-17",
      "temp_c": 8.8
     },
     {
-     "air_source": 235,
+     "air_source": 234,
      "demand_mw": 5705,
      "geothermal_network": 116,
      "ground_source": 237,
-     "heat_mw": 5603,
+     "heat_mw": 5600,
      "t": "2026-11-18",
      "temp_c": 8.1
     },
@@ -4679,16 +4661,16 @@
      "demand_mw": 5747,
      "geothermal_network": 123,
      "ground_source": 253,
-     "heat_mw": 5961,
+     "heat_mw": 5958,
      "t": "2026-11-19",
      "temp_c": 7.5
     },
     {
-     "air_source": 290,
+     "air_source": 289,
      "demand_mw": 5733,
      "geothermal_network": 134,
-     "ground_source": 275,
-     "heat_mw": 6479,
+     "ground_source": 274,
+     "heat_mw": 6475,
      "t": "2026-11-20",
      "temp_c": 6.7
     },
@@ -4697,7 +4679,7 @@
      "demand_mw": 5278,
      "geothermal_network": 119,
      "ground_source": 243,
-     "heat_mw": 5741,
+     "heat_mw": 5738,
      "t": "2026-11-21",
      "temp_c": 7.9
     },
@@ -4706,7 +4688,7 @@
      "demand_mw": 5121,
      "geothermal_network": 108,
      "ground_source": 222,
-     "heat_mw": 5236,
+     "heat_mw": 5234,
      "t": "2026-11-22",
      "temp_c": 8.7
     },
@@ -4715,16 +4697,16 @@
      "demand_mw": 5641,
      "geothermal_network": 103,
      "ground_source": 211,
-     "heat_mw": 4989,
+     "heat_mw": 4987,
      "t": "2026-11-23",
      "temp_c": 9.1
     },
     {
-     "air_source": 217,
+     "air_source": 216,
      "demand_mw": 5799,
      "geothermal_network": 109,
      "ground_source": 224,
-     "heat_mw": 5286,
+     "heat_mw": 5283,
      "t": "2026-11-24",
      "temp_c": 8.6
     },
@@ -4732,8 +4714,8 @@
      "air_source": 323,
      "demand_mw": 5945,
      "geothermal_network": 143,
-     "ground_source": 294,
-     "heat_mw": 6928,
+     "ground_source": 293,
+     "heat_mw": 6924,
      "t": "2026-11-25",
      "temp_c": 6.0
     },
@@ -4741,17 +4723,17 @@
      "air_source": 253,
      "demand_mw": 5875,
      "geothermal_network": 122,
-     "ground_source": 251,
-     "heat_mw": 5913,
+     "ground_source": 250,
+     "heat_mw": 5910,
      "t": "2026-11-26",
      "temp_c": 7.6
     },
     {
-     "air_source": 280,
+     "air_source": 279,
      "demand_mw": 5697,
      "geothermal_network": 131,
      "ground_source": 268,
-     "heat_mw": 6330,
+     "heat_mw": 6326,
      "t": "2026-11-27",
      "temp_c": 6.9
     },
@@ -4759,19 +4741,37 @@
      "air_source": 244,
      "demand_mw": 5360,
      "geothermal_network": 119,
-     "ground_source": 245,
-     "heat_mw": 5771,
+     "ground_source": 244,
+     "heat_mw": 5768,
      "t": "2026-11-28",
      "temp_c": 7.8
     },
     {
-     "air_source": 276,
-     "demand_mw": 4697,
-     "geothermal_network": 130,
-     "ground_source": 266,
-     "heat_mw": 6270,
+     "air_source": 227,
+     "demand_mw": 5087,
+     "geothermal_network": 113,
+     "ground_source": 232,
+     "heat_mw": 5473,
      "t": "2026-11-29",
-     "temp_c": 7.0
+     "temp_c": 8.3
+    },
+    {
+     "air_source": 99,
+     "demand_mw": 5580,
+     "geothermal_network": 59,
+     "ground_source": 122,
+     "heat_mw": 2867,
+     "t": "2026-11-30",
+     "temp_c": 12.4
+    },
+    {
+     "air_source": 94,
+     "demand_mw": 5663,
+     "geothermal_network": 57,
+     "ground_source": 117,
+     "heat_mw": 2756,
+     "t": "2026-12-01",
+     "temp_c": 12.6
     }
    ],
    "falcon": [
@@ -4780,7 +4780,7 @@
      "demand_mw": 5495,
      "geothermal_network": 155,
      "ground_source": 317,
-     "heat_mw": 7486,
+     "heat_mw": 7482,
      "m": "01",
      "t": "2026-01",
      "temp_c": 5.1
@@ -4790,7 +4790,7 @@
      "demand_mw": 5399,
      "geothermal_network": 130,
      "ground_source": 266,
-     "heat_mw": 6282,
+     "heat_mw": 6279,
      "m": "02",
      "t": "2026-02",
      "temp_c": 7.0
@@ -4800,7 +4800,7 @@
      "demand_mw": 5080,
      "geothermal_network": 117,
      "ground_source": 240,
-     "heat_mw": 5661,
+     "heat_mw": 5658,
      "m": "03",
      "t": "2026-03",
      "temp_c": 8.0
@@ -4810,7 +4810,7 @@
      "demand_mw": 4760,
      "geothermal_network": 97,
      "ground_source": 199,
-     "heat_mw": 4692,
+     "heat_mw": 4690,
      "m": "04",
      "t": "2026-04",
      "temp_c": 9.5
@@ -4820,7 +4820,7 @@
      "demand_mw": 4514,
      "geothermal_network": 64,
      "ground_source": 132,
-     "heat_mw": 3117,
+     "heat_mw": 3116,
      "m": "05",
      "t": "2026-05",
      "temp_c": 12.6
@@ -4870,552 +4870,40 @@
      "demand_mw": 5009,
      "geothermal_network": 74,
      "ground_source": 152,
-     "heat_mw": 3590,
+     "heat_mw": 3588,
      "m": "10",
      "t": "2026-10",
      "temp_c": 11.4
     },
     {
-     "air_source": 260,
+     "air_source": 240,
+     "demand_mw": 5516,
+     "geothermal_network": 118,
+     "ground_source": 241,
+     "heat_mw": 5691,
+     "m": "11",
+     "t": "2026-11",
+     "temp_c": 7.9
+    },
+    {
+     "air_source": 259,
      "demand_mw": 5221,
      "geothermal_network": 124,
      "ground_source": 255,
-     "heat_mw": 6020,
+     "heat_mw": 6017,
      "m": "12",
      "t": "2025-12",
      "temp_c": 7.4
     }
    ],
-   "falcon_complete": 11,
+   "falcon_complete": 12,
    "hourly": [
     {
-     "air_source": 202,
-     "demand_mw": 5612,
-     "geothermal_network": 104,
-     "ground_source": 213,
-     "heat_mw": 5021,
-     "t": "2026-11-22T13",
-     "temp_c": 9.0
-    },
-    {
-     "air_source": 203,
-     "demand_mw": 5625,
-     "geothermal_network": 104,
-     "ground_source": 213,
-     "heat_mw": 5034,
-     "t": "2026-11-22T14",
-     "temp_c": 9.0
-    },
-    {
-     "air_source": 206,
-     "demand_mw": 5723,
-     "geothermal_network": 105,
-     "ground_source": 216,
-     "heat_mw": 5097,
-     "t": "2026-11-22T15",
-     "temp_c": 8.9
-    },
-    {
-     "air_source": 209,
-     "demand_mw": 6003,
-     "geothermal_network": 106,
-     "ground_source": 218,
-     "heat_mw": 5141,
-     "t": "2026-11-22T16",
-     "temp_c": 8.8
-    },
-    {
-     "air_source": 212,
-     "demand_mw": 6310,
-     "geothermal_network": 108,
-     "ground_source": 221,
-     "heat_mw": 5210,
-     "t": "2026-11-22T17",
-     "temp_c": 8.7
-    },
-    {
-     "air_source": 226,
-     "demand_mw": 6228,
-     "geothermal_network": 113,
-     "ground_source": 231,
-     "heat_mw": 5450,
-     "t": "2026-11-22T18",
-     "temp_c": 8.3
-    },
-    {
-     "air_source": 226,
-     "demand_mw": 5996,
-     "geothermal_network": 113,
-     "ground_source": 231,
-     "heat_mw": 5456,
-     "t": "2026-11-22T19",
-     "temp_c": 8.3
-    },
-    {
-     "air_source": 230,
-     "demand_mw": 5728,
-     "geothermal_network": 114,
-     "ground_source": 234,
-     "heat_mw": 5532,
-     "t": "2026-11-22T20",
-     "temp_c": 8.2
-    },
-    {
-     "air_source": 233,
-     "demand_mw": 5416,
-     "geothermal_network": 115,
-     "ground_source": 236,
-     "heat_mw": 5576,
-     "t": "2026-11-22T21",
-     "temp_c": 8.1
-    },
-    {
-     "air_source": 241,
-     "demand_mw": 5010,
-     "geothermal_network": 118,
-     "ground_source": 242,
-     "heat_mw": 5714,
-     "t": "2026-11-22T22",
-     "temp_c": 7.9
-    },
-    {
-     "air_source": 242,
-     "demand_mw": 4792,
-     "geothermal_network": 118,
-     "ground_source": 243,
-     "heat_mw": 5727,
-     "t": "2026-11-22T23",
-     "temp_c": 7.9
-    },
-    {
-     "air_source": 247,
-     "demand_mw": 4597,
-     "geothermal_network": 120,
-     "ground_source": 247,
-     "heat_mw": 5821,
-     "t": "2026-11-23T00",
-     "temp_c": 7.7
-    },
-    {
-     "air_source": 254,
-     "demand_mw": 4438,
-     "geothermal_network": 123,
-     "ground_source": 252,
-     "heat_mw": 5935,
-     "t": "2026-11-23T01",
-     "temp_c": 7.5
-    },
-    {
-     "air_source": 257,
-     "demand_mw": 4505,
-     "geothermal_network": 123,
-     "ground_source": 253,
-     "heat_mw": 5973,
-     "t": "2026-11-23T02",
-     "temp_c": 7.5
-    },
-    {
-     "air_source": 258,
-     "demand_mw": 4436,
-     "geothermal_network": 124,
-     "ground_source": 254,
-     "heat_mw": 5992,
-     "t": "2026-11-23T03",
-     "temp_c": 7.5
-    },
-    {
-     "air_source": 257,
-     "demand_mw": 4307,
-     "geothermal_network": 123,
-     "ground_source": 253,
-     "heat_mw": 5979,
-     "t": "2026-11-23T04",
-     "temp_c": 7.5
-    },
-    {
-     "air_source": 255,
-     "demand_mw": 4366,
-     "geothermal_network": 123,
-     "ground_source": 252,
-     "heat_mw": 5941,
-     "t": "2026-11-23T05",
-     "temp_c": 7.5
-    },
-    {
-     "air_source": 246,
-     "demand_mw": 4792,
-     "geothermal_network": 120,
-     "ground_source": 246,
-     "heat_mw": 5796,
-     "t": "2026-11-23T06",
-     "temp_c": 7.8
-    },
-    {
-     "air_source": 237,
-     "demand_mw": 5602,
-     "geothermal_network": 117,
-     "ground_source": 239,
-     "heat_mw": 5645,
-     "t": "2026-11-23T07",
-     "temp_c": 8.0
-    },
-    {
-     "air_source": 227,
-     "demand_mw": 6016,
-     "geothermal_network": 113,
-     "ground_source": 232,
-     "heat_mw": 5475,
-     "t": "2026-11-23T08",
-     "temp_c": 8.3
-    },
-    {
-     "air_source": 219,
-     "demand_mw": 6187,
-     "geothermal_network": 110,
-     "ground_source": 226,
-     "heat_mw": 5330,
-     "t": "2026-11-23T09",
-     "temp_c": 8.5
-    },
-    {
-     "air_source": 200,
-     "demand_mw": 6163,
-     "geothermal_network": 103,
-     "ground_source": 211,
-     "heat_mw": 4990,
-     "t": "2026-11-23T10",
-     "temp_c": 9.1
-    },
-    {
-     "air_source": 185,
-     "demand_mw": 6158,
-     "geothermal_network": 97,
-     "ground_source": 199,
-     "heat_mw": 4700,
-     "t": "2026-11-23T11",
-     "temp_c": 9.5
-    },
-    {
-     "air_source": 162,
-     "demand_mw": 6169,
-     "geothermal_network": 88,
-     "ground_source": 180,
-     "heat_mw": 4246,
-     "t": "2026-11-23T12",
-     "temp_c": 10.2
-    },
-    {
-     "air_source": 166,
-     "demand_mw": 6146,
-     "geothermal_network": 89,
-     "ground_source": 183,
-     "heat_mw": 4328,
-     "t": "2026-11-23T13",
-     "temp_c": 10.1
-    },
-    {
-     "air_source": 169,
-     "demand_mw": 6135,
-     "geothermal_network": 91,
-     "ground_source": 186,
-     "heat_mw": 4391,
-     "t": "2026-11-23T14",
-     "temp_c": 10.0
-    },
-    {
-     "air_source": 170,
-     "demand_mw": 6283,
-     "geothermal_network": 91,
-     "ground_source": 186,
-     "heat_mw": 4397,
-     "t": "2026-11-23T15",
-     "temp_c": 10.0
-    },
-    {
-     "air_source": 173,
-     "demand_mw": 6604,
-     "geothermal_network": 92,
-     "ground_source": 190,
-     "heat_mw": 4473,
-     "t": "2026-11-23T16",
-     "temp_c": 9.9
-    },
-    {
-     "air_source": 173,
-     "demand_mw": 6896,
-     "geothermal_network": 92,
-     "ground_source": 190,
-     "heat_mw": 4473,
-     "t": "2026-11-23T17",
-     "temp_c": 9.9
-    },
-    {
-     "air_source": 163,
-     "demand_mw": 6727,
-     "geothermal_network": 88,
-     "ground_source": 181,
-     "heat_mw": 4265,
-     "t": "2026-11-23T18",
-     "temp_c": 10.2
-    },
-    {
-     "air_source": 167,
-     "demand_mw": 6483,
-     "geothermal_network": 90,
-     "ground_source": 184,
-     "heat_mw": 4341,
-     "t": "2026-11-23T19",
-     "temp_c": 10.1
-    },
-    {
-     "air_source": 168,
-     "demand_mw": 6216,
-     "geothermal_network": 90,
-     "ground_source": 185,
-     "heat_mw": 4360,
-     "t": "2026-11-23T20",
-     "temp_c": 10.1
-    },
-    {
-     "air_source": 167,
-     "demand_mw": 5830,
-     "geothermal_network": 90,
-     "ground_source": 184,
-     "heat_mw": 4347,
-     "t": "2026-11-23T21",
-     "temp_c": 10.1
-    },
-    {
-     "air_source": 166,
-     "demand_mw": 5318,
-     "geothermal_network": 89,
-     "ground_source": 183,
-     "heat_mw": 4322,
-     "t": "2026-11-23T22",
-     "temp_c": 10.1
-    },
-    {
-     "air_source": 161,
-     "demand_mw": 5017,
-     "geothermal_network": 87,
-     "ground_source": 179,
-     "heat_mw": 4221,
-     "t": "2026-11-23T23",
-     "temp_c": 10.3
-    },
-    {
-     "air_source": 158,
-     "demand_mw": 4744,
-     "geothermal_network": 86,
-     "ground_source": 176,
-     "heat_mw": 4158,
-     "t": "2026-11-24T00",
-     "temp_c": 10.4
-    },
-    {
-     "air_source": 156,
-     "demand_mw": 4590,
-     "geothermal_network": 85,
-     "ground_source": 175,
-     "heat_mw": 4120,
-     "t": "2026-11-24T01",
-     "temp_c": 10.4
-    },
-    {
-     "air_source": 160,
-     "demand_mw": 4681,
-     "geothermal_network": 87,
-     "ground_source": 178,
-     "heat_mw": 4202,
-     "t": "2026-11-24T02",
-     "temp_c": 10.3
-    },
-    {
-     "air_source": 157,
-     "demand_mw": 4574,
-     "geothermal_network": 85,
-     "ground_source": 175,
-     "heat_mw": 4139,
-     "t": "2026-11-24T03",
-     "temp_c": 10.4
-    },
-    {
-     "air_source": 178,
-     "demand_mw": 4394,
-     "geothermal_network": 94,
-     "ground_source": 193,
-     "heat_mw": 4555,
-     "t": "2026-11-24T04",
-     "temp_c": 9.7
-    },
-    {
-     "air_source": 185,
-     "demand_mw": 4438,
-     "geothermal_network": 97,
-     "ground_source": 199,
-     "heat_mw": 4706,
-     "t": "2026-11-24T05",
-     "temp_c": 9.5
-    },
-    {
-     "air_source": 192,
-     "demand_mw": 4858,
-     "geothermal_network": 100,
-     "ground_source": 205,
-     "heat_mw": 4826,
-     "t": "2026-11-24T06",
-     "temp_c": 9.3
-    },
-    {
-     "air_source": 193,
-     "demand_mw": 5698,
-     "geothermal_network": 100,
-     "ground_source": 206,
-     "heat_mw": 4851,
-     "t": "2026-11-24T07",
-     "temp_c": 9.3
-    },
-    {
-     "air_source": 205,
-     "demand_mw": 6070,
-     "geothermal_network": 105,
-     "ground_source": 215,
-     "heat_mw": 5084,
-     "t": "2026-11-24T08",
-     "temp_c": 8.9
-    },
-    {
-     "air_source": 204,
-     "demand_mw": 6230,
-     "geothermal_network": 104,
-     "ground_source": 214,
-     "heat_mw": 5053,
-     "t": "2026-11-24T09",
-     "temp_c": 8.9
-    },
-    {
-     "air_source": 215,
-     "demand_mw": 6274,
-     "geothermal_network": 109,
-     "ground_source": 223,
-     "heat_mw": 5267,
-     "t": "2026-11-24T10",
-     "temp_c": 8.6
-    },
-    {
-     "air_source": 225,
-     "demand_mw": 6298,
-     "geothermal_network": 112,
-     "ground_source": 230,
-     "heat_mw": 5437,
-     "t": "2026-11-24T11",
-     "temp_c": 8.3
-    },
-    {
-     "air_source": 204,
-     "demand_mw": 6329,
-     "geothermal_network": 104,
-     "ground_source": 214,
-     "heat_mw": 5059,
-     "t": "2026-11-24T12",
-     "temp_c": 8.9
-    },
-    {
-     "air_source": 201,
-     "demand_mw": 6328,
-     "geothermal_network": 103,
-     "ground_source": 212,
-     "heat_mw": 5009,
-     "t": "2026-11-24T13",
-     "temp_c": 9.0
-    },
-    {
-     "air_source": 208,
-     "demand_mw": 6329,
-     "geothermal_network": 106,
-     "ground_source": 217,
-     "heat_mw": 5128,
-     "t": "2026-11-24T14",
-     "temp_c": 8.8
-    },
-    {
-     "air_source": 219,
-     "demand_mw": 6441,
-     "geothermal_network": 110,
-     "ground_source": 226,
-     "heat_mw": 5330,
-     "t": "2026-11-24T15",
-     "temp_c": 8.5
-    },
-    {
-     "air_source": 238,
-     "demand_mw": 6758,
-     "geothermal_network": 117,
-     "ground_source": 240,
-     "heat_mw": 5658,
-     "t": "2026-11-24T16",
-     "temp_c": 8.0
-    },
-    {
-     "air_source": 255,
-     "demand_mw": 7105,
-     "geothermal_network": 123,
-     "ground_source": 252,
-     "heat_mw": 5941,
-     "t": "2026-11-24T17",
-     "temp_c": 7.5
-    },
-    {
-     "air_source": 261,
-     "demand_mw": 6963,
-     "geothermal_network": 125,
-     "ground_source": 256,
-     "heat_mw": 6048,
-     "t": "2026-11-24T18",
-     "temp_c": 7.4
-    },
-    {
-     "air_source": 272,
-     "demand_mw": 6713,
-     "geothermal_network": 128,
-     "ground_source": 264,
-     "heat_mw": 6218,
-     "t": "2026-11-24T19",
-     "temp_c": 7.1
-    },
-    {
-     "air_source": 279,
-     "demand_mw": 6450,
-     "geothermal_network": 131,
-     "ground_source": 268,
-     "heat_mw": 6326,
-     "t": "2026-11-24T20",
-     "temp_c": 6.9
-    },
-    {
-     "air_source": 287,
-     "demand_mw": 6080,
-     "geothermal_network": 133,
-     "ground_source": 273,
-     "heat_mw": 6445,
-     "t": "2026-11-24T21",
-     "temp_c": 6.7
-    },
-    {
-     "air_source": 297,
-     "demand_mw": 5574,
-     "geothermal_network": 136,
-     "ground_source": 279,
-     "heat_mw": 6590,
-     "t": "2026-11-24T22",
-     "temp_c": 6.5
-    },
-    {
-     "air_source": 307,
+     "air_source": 306,
      "demand_mw": 5260,
      "geothermal_network": 139,
      "ground_source": 285,
-     "heat_mw": 6716,
+     "heat_mw": 6713,
      "t": "2026-11-24T23",
      "temp_c": 6.3
     },
@@ -5424,7 +4912,7 @@
      "demand_mw": 5002,
      "geothermal_network": 141,
      "ground_source": 289,
-     "heat_mw": 6811,
+     "heat_mw": 6807,
      "t": "2026-11-25T00",
      "temp_c": 6.2
     },
@@ -5432,8 +4920,8 @@
      "air_source": 317,
      "demand_mw": 4840,
      "geothermal_network": 142,
-     "ground_source": 291,
-     "heat_mw": 6855,
+     "ground_source": 290,
+     "heat_mw": 6851,
      "t": "2026-11-25T01",
      "temp_c": 6.1
     },
@@ -5442,7 +4930,7 @@
      "demand_mw": 4897,
      "geothermal_network": 143,
      "ground_source": 294,
-     "heat_mw": 6930,
+     "heat_mw": 6927,
      "t": "2026-11-25T02",
      "temp_c": 6.0
     },
@@ -5451,7 +4939,7 @@
      "demand_mw": 4831,
      "geothermal_network": 143,
      "ground_source": 294,
-     "heat_mw": 6930,
+     "heat_mw": 6927,
      "t": "2026-11-25T03",
      "temp_c": 6.0
     },
@@ -5460,7 +4948,7 @@
      "demand_mw": 4680,
      "geothermal_network": 143,
      "ground_source": 294,
-     "heat_mw": 6937,
+     "heat_mw": 6933,
      "t": "2026-11-25T04",
      "temp_c": 6.0
     },
@@ -5469,7 +4957,7 @@
      "demand_mw": 4707,
      "geothermal_network": 145,
      "ground_source": 297,
-     "heat_mw": 7006,
+     "heat_mw": 7002,
      "t": "2026-11-25T05",
      "temp_c": 5.8
     },
@@ -5478,7 +4966,7 @@
      "demand_mw": 5160,
      "geothermal_network": 147,
      "ground_source": 302,
-     "heat_mw": 7126,
+     "heat_mw": 7122,
      "t": "2026-11-25T06",
      "temp_c": 5.7
     },
@@ -5487,16 +4975,16 @@
      "demand_mw": 5984,
      "geothermal_network": 150,
      "ground_source": 307,
-     "heat_mw": 7245,
+     "heat_mw": 7242,
      "t": "2026-11-25T07",
      "temp_c": 5.5
     },
     {
      "air_source": 366,
      "demand_mw": 6355,
-     "geothermal_network": 154,
+     "geothermal_network": 153,
      "ground_source": 315,
-     "heat_mw": 7435,
+     "heat_mw": 7430,
      "t": "2026-11-25T08",
      "temp_c": 5.2
     },
@@ -5505,7 +4993,7 @@
      "demand_mw": 6506,
      "geothermal_network": 153,
      "ground_source": 315,
-     "heat_mw": 7428,
+     "heat_mw": 7424,
      "t": "2026-11-25T09",
      "temp_c": 5.2
     },
@@ -5514,7 +5002,7 @@
      "demand_mw": 6461,
      "geothermal_network": 149,
      "ground_source": 305,
-     "heat_mw": 7201,
+     "heat_mw": 7197,
      "t": "2026-11-25T10",
      "temp_c": 5.5
     },
@@ -5523,7 +5011,7 @@
      "demand_mw": 6398,
      "geothermal_network": 142,
      "ground_source": 291,
-     "heat_mw": 6867,
+     "heat_mw": 6864,
      "t": "2026-11-25T11",
      "temp_c": 6.1
     },
@@ -5532,16 +5020,16 @@
      "demand_mw": 6370,
      "geothermal_network": 134,
      "ground_source": 275,
-     "heat_mw": 6496,
+     "heat_mw": 6492,
      "t": "2026-11-25T12",
      "temp_c": 6.7
     },
     {
-     "air_source": 269,
+     "air_source": 268,
      "demand_mw": 6337,
      "geothermal_network": 127,
      "ground_source": 261,
-     "heat_mw": 6162,
+     "heat_mw": 6158,
      "t": "2026-11-25T13",
      "temp_c": 7.2
     },
@@ -5550,7 +5038,7 @@
      "demand_mw": 6362,
      "geothermal_network": 125,
      "ground_source": 256,
-     "heat_mw": 6048,
+     "heat_mw": 6045,
      "t": "2026-11-25T14",
      "temp_c": 7.4
     },
@@ -5558,26 +5046,26 @@
      "air_source": 262,
      "demand_mw": 6512,
      "geothermal_network": 125,
-     "ground_source": 257,
-     "heat_mw": 6055,
+     "ground_source": 256,
+     "heat_mw": 6051,
      "t": "2026-11-25T15",
      "temp_c": 7.4
     },
     {
-     "air_source": 289,
+     "air_source": 288,
      "demand_mw": 6847,
-     "geothermal_network": 134,
+     "geothermal_network": 133,
      "ground_source": 274,
-     "heat_mw": 6464,
+     "heat_mw": 6461,
      "t": "2026-11-25T16",
      "temp_c": 6.7
     },
     {
      "air_source": 324,
      "demand_mw": 7193,
-     "geothermal_network": 144,
-     "ground_source": 295,
-     "heat_mw": 6949,
+     "geothermal_network": 143,
+     "ground_source": 294,
+     "heat_mw": 6946,
      "t": "2026-11-25T17",
      "temp_c": 5.9
     },
@@ -5586,7 +5074,7 @@
      "demand_mw": 7038,
      "geothermal_network": 143,
      "ground_source": 294,
-     "heat_mw": 6937,
+     "heat_mw": 6933,
      "t": "2026-11-25T18",
      "temp_c": 6.0
     },
@@ -5595,7 +5083,7 @@
      "demand_mw": 6784,
      "geothermal_network": 149,
      "ground_source": 305,
-     "heat_mw": 7201,
+     "heat_mw": 7197,
      "t": "2026-11-25T19",
      "temp_c": 5.5
     },
@@ -5604,7 +5092,7 @@
      "demand_mw": 6484,
      "geothermal_network": 151,
      "ground_source": 310,
-     "heat_mw": 7321,
+     "heat_mw": 7317,
      "t": "2026-11-25T20",
      "temp_c": 5.3
     },
@@ -5613,7 +5101,7 @@
      "demand_mw": 6096,
      "geothermal_network": 151,
      "ground_source": 309,
-     "heat_mw": 7296,
+     "heat_mw": 7292,
      "t": "2026-11-25T21",
      "temp_c": 5.4
     },
@@ -5621,8 +5109,8 @@
      "air_source": 356,
      "demand_mw": 5569,
      "geothermal_network": 151,
-     "ground_source": 311,
-     "heat_mw": 7327,
+     "ground_source": 310,
+     "heat_mw": 7323,
      "t": "2026-11-25T22",
      "temp_c": 5.3
     },
@@ -5631,7 +5119,7 @@
      "demand_mw": 5263,
      "geothermal_network": 150,
      "ground_source": 307,
-     "heat_mw": 7245,
+     "heat_mw": 7242,
      "t": "2026-11-25T23",
      "temp_c": 5.5
     },
@@ -5639,8 +5127,8 @@
      "air_source": 356,
      "demand_mw": 4999,
      "geothermal_network": 151,
-     "ground_source": 311,
-     "heat_mw": 7327,
+     "ground_source": 310,
+     "heat_mw": 7323,
      "t": "2026-11-26T00",
      "temp_c": 5.3
     },
@@ -5649,7 +5137,7 @@
      "demand_mw": 4819,
      "geothermal_network": 150,
      "ground_source": 308,
-     "heat_mw": 7277,
+     "heat_mw": 7273,
      "t": "2026-11-26T01",
      "temp_c": 5.4
     },
@@ -5658,7 +5146,7 @@
      "demand_mw": 4850,
      "geothermal_network": 148,
      "ground_source": 304,
-     "heat_mw": 7176,
+     "heat_mw": 7172,
      "t": "2026-11-26T02",
      "temp_c": 5.6
     },
@@ -5667,7 +5155,7 @@
      "demand_mw": 4756,
      "geothermal_network": 147,
      "ground_source": 301,
-     "heat_mw": 7101,
+     "heat_mw": 7097,
      "t": "2026-11-26T03",
      "temp_c": 5.7
     },
@@ -5676,7 +5164,7 @@
      "demand_mw": 4614,
      "geothermal_network": 144,
      "ground_source": 295,
-     "heat_mw": 6956,
+     "heat_mw": 6952,
      "t": "2026-11-26T04",
      "temp_c": 5.9
     },
@@ -5685,25 +5173,25 @@
      "demand_mw": 4658,
      "geothermal_network": 140,
      "ground_source": 287,
-     "heat_mw": 6773,
+     "heat_mw": 6769,
      "t": "2026-11-26T05",
      "temp_c": 6.2
     },
     {
-     "air_source": 317,
+     "air_source": 316,
      "demand_mw": 5112,
      "geothermal_network": 141,
      "ground_source": 290,
-     "heat_mw": 6849,
+     "heat_mw": 6845,
      "t": "2026-11-26T06",
      "temp_c": 6.1
     },
     {
-     "air_source": 307,
+     "air_source": 306,
      "demand_mw": 5890,
      "geothermal_network": 139,
      "ground_source": 285,
-     "heat_mw": 6716,
+     "heat_mw": 6713,
      "t": "2026-11-26T07",
      "temp_c": 6.3
     },
@@ -5712,16 +5200,16 @@
      "demand_mw": 6254,
      "geothermal_network": 135,
      "ground_source": 277,
-     "heat_mw": 6533,
+     "heat_mw": 6530,
      "t": "2026-11-26T08",
      "temp_c": 6.6
     },
     {
-     "air_source": 283,
+     "air_source": 282,
      "demand_mw": 6390,
      "geothermal_network": 132,
      "ground_source": 270,
-     "heat_mw": 6376,
+     "heat_mw": 6373,
      "t": "2026-11-26T09",
      "temp_c": 6.8
     },
@@ -5730,16 +5218,16 @@
      "demand_mw": 6346,
      "geothermal_network": 125,
      "ground_source": 256,
-     "heat_mw": 6048,
+     "heat_mw": 6045,
      "t": "2026-11-26T10",
      "temp_c": 7.4
     },
     {
-     "air_source": 246,
+     "air_source": 245,
      "demand_mw": 6348,
      "geothermal_network": 120,
      "ground_source": 245,
-     "heat_mw": 5790,
+     "heat_mw": 5787,
      "t": "2026-11-26T11",
      "temp_c": 7.8
     },
@@ -5747,8 +5235,8 @@
      "air_source": 233,
      "demand_mw": 6399,
      "geothermal_network": 115,
-     "ground_source": 237,
-     "heat_mw": 5582,
+     "ground_source": 236,
+     "heat_mw": 5579,
      "t": "2026-11-26T12",
      "temp_c": 8.1
     },
@@ -5757,7 +5245,7 @@
      "demand_mw": 6358,
      "geothermal_network": 114,
      "ground_source": 234,
-     "heat_mw": 5519,
+     "heat_mw": 5516,
      "t": "2026-11-26T13",
      "temp_c": 8.2
     },
@@ -5766,7 +5254,7 @@
      "demand_mw": 6400,
      "geothermal_network": 111,
      "ground_source": 228,
-     "heat_mw": 5387,
+     "heat_mw": 5384,
      "t": "2026-11-26T14",
      "temp_c": 8.4
     },
@@ -5775,7 +5263,7 @@
      "demand_mw": 6528,
      "geothermal_network": 109,
      "ground_source": 223,
-     "heat_mw": 5261,
+     "heat_mw": 5258,
      "t": "2026-11-26T15",
      "temp_c": 8.6
     },
@@ -5784,16 +5272,16 @@
      "demand_mw": 6836,
      "geothermal_network": 111,
      "ground_source": 227,
-     "heat_mw": 5355,
+     "heat_mw": 5352,
      "t": "2026-11-26T16",
      "temp_c": 8.5
     },
     {
-     "air_source": 218,
+     "air_source": 217,
      "demand_mw": 7048,
      "geothermal_network": 110,
      "ground_source": 225,
-     "heat_mw": 5305,
+     "heat_mw": 5302,
      "t": "2026-11-26T17",
      "temp_c": 8.6
     },
@@ -5802,7 +5290,7 @@
      "demand_mw": 6857,
      "geothermal_network": 107,
      "ground_source": 220,
-     "heat_mw": 5185,
+     "heat_mw": 5182,
      "t": "2026-11-26T18",
      "temp_c": 8.7
     },
@@ -5811,7 +5299,7 @@
      "demand_mw": 6622,
      "geothermal_network": 102,
      "ground_source": 210,
-     "heat_mw": 4952,
+     "heat_mw": 4949,
      "t": "2026-11-26T19",
      "temp_c": 9.1
     },
@@ -5820,7 +5308,7 @@
      "demand_mw": 6313,
      "geothermal_network": 98,
      "ground_source": 201,
-     "heat_mw": 4744,
+     "heat_mw": 4742,
      "t": "2026-11-26T20",
      "temp_c": 9.4
     },
@@ -5829,7 +5317,7 @@
      "demand_mw": 5944,
      "geothermal_network": 95,
      "ground_source": 195,
-     "heat_mw": 4605,
+     "heat_mw": 4603,
      "t": "2026-11-26T21",
      "temp_c": 9.7
     },
@@ -5838,7 +5326,7 @@
      "demand_mw": 5463,
      "geothermal_network": 93,
      "ground_source": 191,
-     "heat_mw": 4511,
+     "heat_mw": 4509,
      "t": "2026-11-26T22",
      "temp_c": 9.8
     },
@@ -5847,7 +5335,7 @@
      "demand_mw": 5206,
      "geothermal_network": 95,
      "ground_source": 194,
-     "heat_mw": 4587,
+     "heat_mw": 4584,
      "t": "2026-11-26T23",
      "temp_c": 9.7
     },
@@ -5856,7 +5344,7 @@
      "demand_mw": 4956,
      "geothermal_network": 97,
      "ground_source": 199,
-     "heat_mw": 4706,
+     "heat_mw": 4704,
      "t": "2026-11-27T00",
      "temp_c": 9.5
     },
@@ -5865,7 +5353,7 @@
      "demand_mw": 4794,
      "geothermal_network": 98,
      "ground_source": 200,
-     "heat_mw": 4725,
+     "heat_mw": 4723,
      "t": "2026-11-27T01",
      "temp_c": 9.5
     },
@@ -5873,8 +5361,8 @@
      "air_source": 197,
      "demand_mw": 4822,
      "geothermal_network": 102,
-     "ground_source": 209,
-     "heat_mw": 4920,
+     "ground_source": 208,
+     "heat_mw": 4918,
      "t": "2026-11-27T02",
      "temp_c": 9.2
     },
@@ -5883,7 +5371,7 @@
      "demand_mw": 4757,
      "geothermal_network": 108,
      "ground_source": 222,
-     "heat_mw": 5236,
+     "heat_mw": 5233,
      "t": "2026-11-27T03",
      "temp_c": 8.7
     },
@@ -5892,7 +5380,7 @@
      "demand_mw": 4625,
      "geothermal_network": 124,
      "ground_source": 254,
-     "heat_mw": 5998,
+     "heat_mw": 5995,
      "t": "2026-11-27T04",
      "temp_c": 7.5
     },
@@ -5900,8 +5388,8 @@
      "air_source": 274,
      "demand_mw": 4652,
      "geothermal_network": 129,
-     "ground_source": 265,
-     "heat_mw": 6244,
+     "ground_source": 264,
+     "heat_mw": 6240,
      "t": "2026-11-27T05",
      "temp_c": 7.1
     },
@@ -5909,8 +5397,8 @@
      "air_source": 291,
      "demand_mw": 5065,
      "geothermal_network": 134,
-     "ground_source": 276,
-     "heat_mw": 6502,
+     "ground_source": 275,
+     "heat_mw": 6498,
      "t": "2026-11-27T06",
      "temp_c": 6.7
     },
@@ -5918,8 +5406,8 @@
      "air_source": 319,
      "demand_mw": 5871,
      "geothermal_network": 142,
-     "ground_source": 292,
-     "heat_mw": 6880,
+     "ground_source": 291,
+     "heat_mw": 6876,
      "t": "2026-11-27T07",
      "temp_c": 6.0
     },
@@ -5927,8 +5415,8 @@
      "air_source": 350,
      "demand_mw": 6273,
      "geothermal_network": 150,
-     "ground_source": 308,
-     "heat_mw": 7258,
+     "ground_source": 307,
+     "heat_mw": 7254,
      "t": "2026-11-27T08",
      "temp_c": 5.5
     },
@@ -5936,8 +5424,8 @@
      "air_source": 371,
      "demand_mw": 6394,
      "geothermal_network": 155,
-     "ground_source": 318,
-     "heat_mw": 7491,
+     "ground_source": 317,
+     "heat_mw": 7487,
      "t": "2026-11-27T09",
      "temp_c": 5.1
     },
@@ -5946,7 +5434,7 @@
      "demand_mw": 6213,
      "geothermal_network": 144,
      "ground_source": 296,
-     "heat_mw": 6987,
+     "heat_mw": 6983,
      "t": "2026-11-27T10",
      "temp_c": 5.9
     },
@@ -5955,7 +5443,7 @@
      "demand_mw": 5978,
      "geothermal_network": 131,
      "ground_source": 268,
-     "heat_mw": 6326,
+     "heat_mw": 6322,
      "t": "2026-11-27T11",
      "temp_c": 6.9
     },
@@ -5964,16 +5452,16 @@
      "demand_mw": 5861,
      "geothermal_network": 114,
      "ground_source": 235,
-     "heat_mw": 5538,
+     "heat_mw": 5535,
      "t": "2026-11-27T12",
      "temp_c": 8.2
     },
     {
-     "air_source": 218,
+     "air_source": 217,
      "demand_mw": 5789,
      "geothermal_network": 110,
      "ground_source": 225,
-     "heat_mw": 5305,
+     "heat_mw": 5302,
      "t": "2026-11-27T13",
      "temp_c": 8.6
     },
@@ -5981,8 +5469,8 @@
      "air_source": 216,
      "demand_mw": 5845,
      "geothermal_network": 109,
-     "ground_source": 224,
-     "heat_mw": 5273,
+     "ground_source": 223,
+     "heat_mw": 5271,
      "t": "2026-11-27T14",
      "temp_c": 8.6
     },
@@ -5991,7 +5479,7 @@
      "demand_mw": 6068,
      "geothermal_network": 117,
      "ground_source": 239,
-     "heat_mw": 5645,
+     "heat_mw": 5642,
      "t": "2026-11-27T15",
      "temp_c": 8.0
     },
@@ -6000,7 +5488,7 @@
      "demand_mw": 6390,
      "geothermal_network": 134,
      "ground_source": 275,
-     "heat_mw": 6496,
+     "heat_mw": 6492,
      "t": "2026-11-27T16",
      "temp_c": 6.7
     },
@@ -6009,16 +5497,16 @@
      "demand_mw": 6707,
      "geothermal_network": 143,
      "ground_source": 294,
-     "heat_mw": 6943,
+     "heat_mw": 6939,
      "t": "2026-11-27T17",
      "temp_c": 6.0
     },
     {
-     "air_source": 350,
+     "air_source": 349,
      "demand_mw": 6605,
      "geothermal_network": 150,
      "ground_source": 307,
-     "heat_mw": 7252,
+     "heat_mw": 7248,
      "t": "2026-11-27T18",
      "temp_c": 5.5
     },
@@ -6027,7 +5515,7 @@
      "demand_mw": 6424,
      "geothermal_network": 152,
      "ground_source": 311,
-     "heat_mw": 7346,
+     "heat_mw": 7342,
      "t": "2026-11-27T19",
      "temp_c": 5.3
     },
@@ -6036,7 +5524,7 @@
      "demand_mw": 6153,
      "geothermal_network": 154,
      "ground_source": 316,
-     "heat_mw": 7453,
+     "heat_mw": 7449,
      "t": "2026-11-27T20",
      "temp_c": 5.1
     },
@@ -6045,7 +5533,7 @@
      "demand_mw": 5840,
      "geothermal_network": 151,
      "ground_source": 311,
-     "heat_mw": 7334,
+     "heat_mw": 7330,
      "t": "2026-11-27T21",
      "temp_c": 5.3
     },
@@ -6054,16 +5542,16 @@
      "demand_mw": 5439,
      "geothermal_network": 148,
      "ground_source": 305,
-     "heat_mw": 7189,
+     "heat_mw": 7185,
      "t": "2026-11-27T22",
      "temp_c": 5.6
     },
     {
-     "air_source": 318,
+     "air_source": 317,
      "demand_mw": 5216,
      "geothermal_network": 142,
      "ground_source": 291,
-     "heat_mw": 6861,
+     "heat_mw": 6857,
      "t": "2026-11-27T23",
      "temp_c": 6.1
     },
@@ -6072,7 +5560,7 @@
      "demand_mw": 4983,
      "geothermal_network": 135,
      "ground_source": 277,
-     "heat_mw": 6546,
+     "heat_mw": 6543,
      "t": "2026-11-28T00",
      "temp_c": 6.6
     },
@@ -6081,7 +5569,7 @@
      "demand_mw": 4785,
      "geothermal_network": 129,
      "ground_source": 265,
-     "heat_mw": 6263,
+     "heat_mw": 6259,
      "t": "2026-11-28T01",
      "temp_c": 7.0
     },
@@ -6090,7 +5578,7 @@
      "demand_mw": 4851,
      "geothermal_network": 127,
      "ground_source": 260,
-     "heat_mw": 6137,
+     "heat_mw": 6133,
      "t": "2026-11-28T02",
      "temp_c": 7.2
     },
@@ -6099,7 +5587,7 @@
      "demand_mw": 4762,
      "geothermal_network": 123,
      "ground_source": 252,
-     "heat_mw": 5948,
+     "heat_mw": 5944,
      "t": "2026-11-28T03",
      "temp_c": 7.5
     },
@@ -6107,8 +5595,8 @@
      "air_source": 243,
      "demand_mw": 4545,
      "geothermal_network": 119,
-     "ground_source": 244,
-     "heat_mw": 5746,
+     "ground_source": 243,
+     "heat_mw": 5743,
      "t": "2026-11-28T04",
      "temp_c": 7.8
     },
@@ -6116,8 +5604,8 @@
      "air_source": 228,
      "demand_mw": 4488,
      "geothermal_network": 113,
-     "ground_source": 233,
-     "heat_mw": 5488,
+     "ground_source": 232,
+     "heat_mw": 5485,
      "t": "2026-11-28T05",
      "temp_c": 8.3
     },
@@ -6126,16 +5614,16 @@
      "demand_mw": 4602,
      "geothermal_network": 109,
      "ground_source": 223,
-     "heat_mw": 5267,
+     "heat_mw": 5264,
      "t": "2026-11-28T06",
      "temp_c": 8.6
     },
     {
-     "air_source": 208,
+     "air_source": 207,
      "demand_mw": 4870,
      "geothermal_network": 106,
      "ground_source": 217,
-     "heat_mw": 5122,
+     "heat_mw": 5119,
      "t": "2026-11-28T07",
      "temp_c": 8.8
     },
@@ -6144,7 +5632,7 @@
      "demand_mw": 5121,
      "geothermal_network": 103,
      "ground_source": 211,
-     "heat_mw": 4971,
+     "heat_mw": 4968,
      "t": "2026-11-28T08",
      "temp_c": 9.1
     },
@@ -6153,16 +5641,16 @@
      "demand_mw": 5468,
      "geothermal_network": 98,
      "ground_source": 201,
-     "heat_mw": 4738,
+     "heat_mw": 4735,
      "t": "2026-11-28T09",
      "temp_c": 9.4
     },
     {
-     "air_source": 180,
+     "air_source": 179,
      "demand_mw": 5693,
      "geothermal_network": 95,
      "ground_source": 195,
-     "heat_mw": 4593,
+     "heat_mw": 4591,
      "t": "2026-11-28T10",
      "temp_c": 9.7
     },
@@ -6171,7 +5659,7 @@
      "demand_mw": 5768,
      "geothermal_network": 94,
      "ground_source": 192,
-     "heat_mw": 4536,
+     "heat_mw": 4534,
      "t": "2026-11-28T11",
      "temp_c": 9.8
     },
@@ -6180,7 +5668,7 @@
      "demand_mw": 5805,
      "geothermal_network": 93,
      "ground_source": 191,
-     "heat_mw": 4498,
+     "heat_mw": 4496,
      "t": "2026-11-28T12",
      "temp_c": 9.8
     },
@@ -6189,7 +5677,7 @@
      "demand_mw": 5763,
      "geothermal_network": 97,
      "ground_source": 199,
-     "heat_mw": 4706,
+     "heat_mw": 4704,
      "t": "2026-11-28T13",
      "temp_c": 9.5
     },
@@ -6198,7 +5686,7 @@
      "demand_mw": 5664,
      "geothermal_network": 101,
      "ground_source": 206,
-     "heat_mw": 4870,
+     "heat_mw": 4868,
      "t": "2026-11-28T14",
      "temp_c": 9.2
     },
@@ -6207,7 +5695,7 @@
      "demand_mw": 5702,
      "geothermal_network": 104,
      "ground_source": 213,
-     "heat_mw": 5028,
+     "heat_mw": 5025,
      "t": "2026-11-28T15",
      "temp_c": 9.0
     },
@@ -6215,8 +5703,8 @@
      "air_source": 228,
      "demand_mw": 5978,
      "geothermal_network": 113,
-     "ground_source": 233,
-     "heat_mw": 5488,
+     "ground_source": 232,
+     "heat_mw": 5485,
      "t": "2026-11-28T16",
      "temp_c": 8.3
     },
@@ -6225,7 +5713,7 @@
      "demand_mw": 6324,
      "geothermal_network": 125,
      "ground_source": 257,
-     "heat_mw": 6074,
+     "heat_mw": 6070,
      "t": "2026-11-28T17",
      "temp_c": 7.3
     },
@@ -6234,7 +5722,7 @@
      "demand_mw": 6213,
      "geothermal_network": 137,
      "ground_source": 280,
-     "heat_mw": 6615,
+     "heat_mw": 6612,
      "t": "2026-11-28T18",
      "temp_c": 6.5
     },
@@ -6243,7 +5731,7 @@
      "demand_mw": 5970,
      "geothermal_network": 147,
      "ground_source": 302,
-     "heat_mw": 7132,
+     "heat_mw": 7128,
      "t": "2026-11-28T19",
      "temp_c": 5.7
     },
@@ -6252,7 +5740,7 @@
      "demand_mw": 5738,
      "geothermal_network": 151,
      "ground_source": 309,
-     "heat_mw": 7296,
+     "heat_mw": 7292,
      "t": "2026-11-28T20",
      "temp_c": 5.4
     },
@@ -6261,7 +5749,7 @@
      "demand_mw": 5456,
      "geothermal_network": 151,
      "ground_source": 309,
-     "heat_mw": 7296,
+     "heat_mw": 7292,
      "t": "2026-11-28T21",
      "temp_c": 5.4
     },
@@ -6269,8 +5757,8 @@
      "air_source": 340,
      "demand_mw": 5130,
      "geothermal_network": 147,
-     "ground_source": 303,
-     "heat_mw": 7138,
+     "ground_source": 302,
+     "heat_mw": 7134,
      "t": "2026-11-28T22",
      "temp_c": 5.6
     },
@@ -6279,7 +5767,7 @@
      "demand_mw": 4950,
      "geothermal_network": 145,
      "ground_source": 297,
-     "heat_mw": 7000,
+     "heat_mw": 6996,
      "t": "2026-11-28T23",
      "temp_c": 5.9
     },
@@ -6288,7 +5776,7 @@
      "demand_mw": 4809,
      "geothermal_network": 142,
      "ground_source": 292,
-     "heat_mw": 6899,
+     "heat_mw": 6895,
      "t": "2026-11-29T00",
      "temp_c": 6.0
     },
@@ -6296,8 +5784,8 @@
      "air_source": 317,
      "demand_mw": 4629,
      "geothermal_network": 142,
-     "ground_source": 291,
-     "heat_mw": 6855,
+     "ground_source": 290,
+     "heat_mw": 6851,
      "t": "2026-11-29T01",
      "temp_c": 6.1
     },
@@ -6305,8 +5793,8 @@
      "air_source": 310,
      "demand_mw": 4660,
      "geothermal_network": 140,
-     "ground_source": 287,
-     "heat_mw": 6760,
+     "ground_source": 286,
+     "heat_mw": 6757,
      "t": "2026-11-29T02",
      "temp_c": 6.2
     },
@@ -6315,7 +5803,7 @@
      "demand_mw": 4521,
      "geothermal_network": 138,
      "ground_source": 284,
-     "heat_mw": 6704,
+     "heat_mw": 6700,
      "t": "2026-11-29T03",
      "temp_c": 6.3
     },
@@ -6324,7 +5812,7 @@
      "demand_mw": 4318,
      "geothermal_network": 139,
      "ground_source": 284,
-     "heat_mw": 6710,
+     "heat_mw": 6706,
      "t": "2026-11-29T04",
      "temp_c": 6.3
     },
@@ -6333,7 +5821,7 @@
      "demand_mw": 4248,
      "geothermal_network": 136,
      "ground_source": 280,
-     "heat_mw": 6603,
+     "heat_mw": 6599,
      "t": "2026-11-29T05",
      "temp_c": 6.5
     },
@@ -6342,7 +5830,7 @@
      "demand_mw": 4302,
      "geothermal_network": 126,
      "ground_source": 259,
-     "heat_mw": 6118,
+     "heat_mw": 6114,
      "t": "2026-11-29T06",
      "temp_c": 7.3
     },
@@ -6351,7 +5839,7 @@
      "demand_mw": 4481,
      "geothermal_network": 127,
      "ground_source": 260,
-     "heat_mw": 6137,
+     "heat_mw": 6133,
      "t": "2026-11-29T07",
      "temp_c": 7.2
     },
@@ -6360,7 +5848,7 @@
      "demand_mw": 4675,
      "geothermal_network": 127,
      "ground_source": 260,
-     "heat_mw": 6137,
+     "heat_mw": 6133,
      "t": "2026-11-29T08",
      "temp_c": 7.2
     },
@@ -6369,7 +5857,7 @@
      "demand_mw": 4989,
      "geothermal_network": 130,
      "ground_source": 266,
-     "heat_mw": 6275,
+     "heat_mw": 6272,
      "t": "2026-11-29T09",
      "temp_c": 7.0
     },
@@ -6378,7 +5866,7 @@
      "demand_mw": 5131,
      "geothermal_network": 124,
      "ground_source": 254,
-     "heat_mw": 5985,
+     "heat_mw": 5982,
      "t": "2026-11-29T10",
      "temp_c": 7.5
     },
@@ -6386,37 +5874,559 @@
      "air_source": 232,
      "demand_mw": 5117,
      "geothermal_network": 115,
-     "ground_source": 236,
-     "heat_mw": 5557,
+     "ground_source": 235,
+     "heat_mw": 5554,
      "t": "2026-11-29T11",
      "temp_c": 8.2
     },
     {
      "air_source": 189,
      "demand_mw": 5179,
-     "geothermal_network": 99,
+     "geothermal_network": 98,
      "ground_source": 202,
-     "heat_mw": 4769,
+     "heat_mw": 4767,
      "t": "2026-11-29T12",
      "temp_c": 9.4
+    },
+    {
+     "air_source": 178,
+     "demand_mw": 5250,
+     "geothermal_network": 94,
+     "ground_source": 193,
+     "heat_mw": 4559,
+     "t": "2026-11-29T13",
+     "temp_c": 9.7
+    },
+    {
+     "air_source": 178,
+     "demand_mw": 5367,
+     "geothermal_network": 94,
+     "ground_source": 193,
+     "heat_mw": 4559,
+     "t": "2026-11-29T14",
+     "temp_c": 9.7
+    },
+    {
+     "air_source": 180,
+     "demand_mw": 5530,
+     "geothermal_network": 95,
+     "ground_source": 195,
+     "heat_mw": 4609,
+     "t": "2026-11-29T15",
+     "temp_c": 9.7
+    },
+    {
+     "air_source": 193,
+     "demand_mw": 5865,
+     "geothermal_network": 100,
+     "ground_source": 206,
+     "heat_mw": 4855,
+     "t": "2026-11-29T16",
+     "temp_c": 9.3
+    },
+    {
+     "air_source": 192,
+     "demand_mw": 6154,
+     "geothermal_network": 100,
+     "ground_source": 205,
+     "heat_mw": 4836,
+     "t": "2026-11-29T17",
+     "temp_c": 9.3
+    },
+    {
+     "air_source": 185,
+     "demand_mw": 6076,
+     "geothermal_network": 97,
+     "ground_source": 199,
+     "heat_mw": 4691,
+     "t": "2026-11-29T18",
+     "temp_c": 9.5
+    },
+    {
+     "air_source": 179,
+     "demand_mw": 5918,
+     "geothermal_network": 95,
+     "ground_source": 195,
+     "heat_mw": 4591,
+     "t": "2026-11-29T19",
+     "temp_c": 9.7
+    },
+    {
+     "air_source": 179,
+     "demand_mw": 5704,
+     "geothermal_network": 95,
+     "ground_source": 194,
+     "heat_mw": 4584,
+     "t": "2026-11-29T20",
+     "temp_c": 9.7
+    },
+    {
+     "air_source": 169,
+     "demand_mw": 5416,
+     "geothermal_network": 90,
+     "ground_source": 185,
+     "heat_mw": 4376,
+     "t": "2026-11-29T21",
+     "temp_c": 10.0
+    },
+    {
+     "air_source": 161,
+     "demand_mw": 4988,
+     "geothermal_network": 87,
+     "ground_source": 179,
+     "heat_mw": 4219,
+     "t": "2026-11-29T22",
+     "temp_c": 10.3
+    },
+    {
+     "air_source": 150,
+     "demand_mw": 4756,
+     "geothermal_network": 83,
+     "ground_source": 170,
+     "heat_mw": 4005,
+     "t": "2026-11-29T23",
+     "temp_c": 10.6
+    },
+    {
+     "air_source": 133,
+     "demand_mw": 4512,
+     "geothermal_network": 75,
+     "ground_source": 155,
+     "heat_mw": 3646,
+     "t": "2026-11-30T00",
+     "temp_c": 11.2
+    },
+    {
+     "air_source": 125,
+     "demand_mw": 4354,
+     "geothermal_network": 72,
+     "ground_source": 147,
+     "heat_mw": 3470,
+     "t": "2026-11-30T01",
+     "temp_c": 11.5
+    },
+    {
+     "air_source": 120,
+     "demand_mw": 4441,
+     "geothermal_network": 69,
+     "ground_source": 142,
+     "heat_mw": 3344,
+     "t": "2026-11-30T02",
+     "temp_c": 11.7
+    },
+    {
+     "air_source": 115,
+     "demand_mw": 4360,
+     "geothermal_network": 67,
+     "ground_source": 137,
+     "heat_mw": 3230,
+     "t": "2026-11-30T03",
+     "temp_c": 11.8
+    },
+    {
+     "air_source": 109,
+     "demand_mw": 4214,
+     "geothermal_network": 64,
+     "ground_source": 132,
+     "heat_mw": 3111,
+     "t": "2026-11-30T04",
+     "temp_c": 12.0
+    },
+    {
+     "air_source": 108,
+     "demand_mw": 4258,
+     "geothermal_network": 64,
+     "ground_source": 131,
+     "heat_mw": 3079,
+     "t": "2026-11-30T05",
+     "temp_c": 12.1
+    },
+    {
+     "air_source": 107,
+     "demand_mw": 4677,
+     "geothermal_network": 63,
+     "ground_source": 129,
+     "heat_mw": 3054,
+     "t": "2026-11-30T06",
+     "temp_c": 12.1
+    },
+    {
+     "air_source": 110,
+     "demand_mw": 5485,
+     "geothermal_network": 64,
+     "ground_source": 132,
+     "heat_mw": 3117,
+     "t": "2026-11-30T07",
+     "temp_c": 12.0
+    },
+    {
+     "air_source": 113,
+     "demand_mw": 5938,
+     "geothermal_network": 66,
+     "ground_source": 136,
+     "heat_mw": 3199,
+     "t": "2026-11-30T08",
+     "temp_c": 11.9
+    },
+    {
+     "air_source": 112,
+     "demand_mw": 6140,
+     "geothermal_network": 66,
+     "ground_source": 135,
+     "heat_mw": 3174,
+     "t": "2026-11-30T09",
+     "temp_c": 11.9
+    },
+    {
+     "air_source": 111,
+     "demand_mw": 6214,
+     "geothermal_network": 65,
+     "ground_source": 133,
+     "heat_mw": 3142,
+     "t": "2026-11-30T10",
+     "temp_c": 12.0
+    },
+    {
+     "air_source": 108,
+     "demand_mw": 6246,
+     "geothermal_network": 63,
+     "ground_source": 130,
+     "heat_mw": 3067,
+     "t": "2026-11-30T11",
+     "temp_c": 12.1
+    },
+    {
+     "air_source": 100,
+     "demand_mw": 6250,
+     "geothermal_network": 60,
+     "ground_source": 122,
+     "heat_mw": 2884,
+     "t": "2026-11-30T12",
+     "temp_c": 12.4
+    },
+    {
+     "air_source": 96,
+     "demand_mw": 6168,
+     "geothermal_network": 57,
+     "ground_source": 118,
+     "heat_mw": 2783,
+     "t": "2026-11-30T13",
+     "temp_c": 12.6
+    },
+    {
+     "air_source": 91,
+     "demand_mw": 6067,
+     "geothermal_network": 55,
+     "ground_source": 113,
+     "heat_mw": 2676,
+     "t": "2026-11-30T14",
+     "temp_c": 12.7
+    },
+    {
+     "air_source": 90,
+     "demand_mw": 6162,
+     "geothermal_network": 55,
+     "ground_source": 113,
+     "heat_mw": 2657,
+     "t": "2026-11-30T15",
+     "temp_c": 12.8
+    },
+    {
+     "air_source": 85,
+     "demand_mw": 6490,
+     "geothermal_network": 52,
+     "ground_source": 107,
+     "heat_mw": 2519,
+     "t": "2026-11-30T16",
+     "temp_c": 13.0
+    },
+    {
+     "air_source": 83,
+     "demand_mw": 6787,
+     "geothermal_network": 51,
+     "ground_source": 105,
+     "heat_mw": 2481,
+     "t": "2026-11-30T17",
+     "temp_c": 13.0
+    },
+    {
+     "air_source": 78,
+     "demand_mw": 6619,
+     "geothermal_network": 49,
+     "ground_source": 100,
+     "heat_mw": 2349,
+     "t": "2026-11-30T18",
+     "temp_c": 13.2
+    },
+    {
+     "air_source": 77,
+     "demand_mw": 6375,
+     "geothermal_network": 48,
+     "ground_source": 99,
+     "heat_mw": 2330,
+     "t": "2026-11-30T19",
+     "temp_c": 13.3
+    },
+    {
+     "air_source": 77,
+     "demand_mw": 6111,
+     "geothermal_network": 48,
+     "ground_source": 98,
+     "heat_mw": 2317,
+     "t": "2026-11-30T20",
+     "temp_c": 13.3
+    },
+    {
+     "air_source": 80,
+     "demand_mw": 5764,
+     "geothermal_network": 49,
+     "ground_source": 101,
+     "heat_mw": 2393,
+     "t": "2026-11-30T21",
+     "temp_c": 13.2
+    },
+    {
+     "air_source": 80,
+     "demand_mw": 5287,
+     "geothermal_network": 50,
+     "ground_source": 102,
+     "heat_mw": 2412,
+     "t": "2026-11-30T22",
+     "temp_c": 13.1
+    },
+    {
+     "air_source": 79,
+     "demand_mw": 5011,
+     "geothermal_network": 49,
+     "ground_source": 100,
+     "heat_mw": 2368,
+     "t": "2026-11-30T23",
+     "temp_c": 13.2
+    },
+    {
+     "air_source": 75,
+     "demand_mw": 4749,
+     "geothermal_network": 47,
+     "ground_source": 96,
+     "heat_mw": 2261,
+     "t": "2026-12-01T00",
+     "temp_c": 13.4
+    },
+    {
+     "air_source": 71,
+     "demand_mw": 4577,
+     "geothermal_network": 45,
+     "ground_source": 92,
+     "heat_mw": 2173,
+     "t": "2026-12-01T01",
+     "temp_c": 13.5
+    },
+    {
+     "air_source": 70,
+     "demand_mw": 4661,
+     "geothermal_network": 44,
+     "ground_source": 91,
+     "heat_mw": 2141,
+     "t": "2026-12-01T02",
+     "temp_c": 13.6
+    },
+    {
+     "air_source": 69,
+     "demand_mw": 4548,
+     "geothermal_network": 44,
+     "ground_source": 90,
+     "heat_mw": 2122,
+     "t": "2026-12-01T03",
+     "temp_c": 13.6
+    },
+    {
+     "air_source": 69,
+     "demand_mw": 4340,
+     "geothermal_network": 44,
+     "ground_source": 90,
+     "heat_mw": 2116,
+     "t": "2026-12-01T04",
+     "temp_c": 13.6
+    },
+    {
+     "air_source": 68,
+     "demand_mw": 4370,
+     "geothermal_network": 43,
+     "ground_source": 88,
+     "heat_mw": 2078,
+     "t": "2026-12-01T05",
+     "temp_c": 13.7
+    },
+    {
+     "air_source": 60,
+     "demand_mw": 4772,
+     "geothermal_network": 39,
+     "ground_source": 80,
+     "heat_mw": 1889,
+     "t": "2026-12-01T06",
+     "temp_c": 14.0
+    },
+    {
+     "air_source": 64,
+     "demand_mw": 5577,
+     "geothermal_network": 41,
+     "ground_source": 84,
+     "heat_mw": 1990,
+     "t": "2026-12-01T07",
+     "temp_c": 13.8
+    },
+    {
+     "air_source": 63,
+     "demand_mw": 5966,
+     "geothermal_network": 40,
+     "ground_source": 82,
+     "heat_mw": 1946,
+     "t": "2026-12-01T08",
+     "temp_c": 13.9
+    },
+    {
+     "air_source": 61,
+     "demand_mw": 6079,
+     "geothermal_network": 40,
+     "ground_source": 81,
+     "heat_mw": 1914,
+     "t": "2026-12-01T09",
+     "temp_c": 13.9
+    },
+    {
+     "air_source": 57,
+     "demand_mw": 6048,
+     "geothermal_network": 37,
+     "ground_source": 77,
+     "heat_mw": 1807,
+     "t": "2026-12-01T10",
+     "temp_c": 14.1
+    },
+    {
+     "air_source": 58,
+     "demand_mw": 6077,
+     "geothermal_network": 37,
+     "ground_source": 77,
+     "heat_mw": 1814,
+     "t": "2026-12-01T11",
+     "temp_c": 14.1
+    },
+    {
+     "air_source": 54,
+     "demand_mw": 6037,
+     "geothermal_network": 35,
+     "ground_source": 73,
+     "heat_mw": 1713,
+     "t": "2026-12-01T12",
+     "temp_c": 14.2
+    },
+    {
+     "air_source": 57,
+     "demand_mw": 6086,
+     "geothermal_network": 37,
+     "ground_source": 76,
+     "heat_mw": 1801,
+     "t": "2026-12-01T13",
+     "temp_c": 14.1
+    },
+    {
+     "air_source": 66,
+     "demand_mw": 6068,
+     "geothermal_network": 42,
+     "ground_source": 86,
+     "heat_mw": 2034,
+     "t": "2026-12-01T14",
+     "temp_c": 13.7
+    },
+    {
+     "air_source": 76,
+     "demand_mw": 6195,
+     "geothermal_network": 48,
+     "ground_source": 98,
+     "heat_mw": 2305,
+     "t": "2026-12-01T15",
+     "temp_c": 13.3
+    },
+    {
+     "air_source": 93,
+     "demand_mw": 6566,
+     "geothermal_network": 56,
+     "ground_source": 115,
+     "heat_mw": 2714,
+     "t": "2026-12-01T16",
+     "temp_c": 12.7
+    },
+    {
+     "air_source": 114,
+     "demand_mw": 6862,
+     "geothermal_network": 66,
+     "ground_source": 136,
+     "heat_mw": 3218,
+     "t": "2026-12-01T17",
+     "temp_c": 11.9
+    },
+    {
+     "air_source": 153,
+     "demand_mw": 6722,
+     "geothermal_network": 84,
+     "ground_source": 172,
+     "heat_mw": 4062,
+     "t": "2026-12-01T18",
+     "temp_c": 10.5
+    },
+    {
+     "air_source": 187,
+     "demand_mw": 6477,
+     "geothermal_network": 98,
+     "ground_source": 200,
+     "heat_mw": 4729,
+     "t": "2026-12-01T19",
+     "temp_c": 9.5
+    },
+    {
+     "air_source": 209,
+     "demand_mw": 6207,
+     "geothermal_network": 106,
+     "ground_source": 218,
+     "heat_mw": 5145,
+     "t": "2026-12-01T20",
+     "temp_c": 8.8
+    },
+    {
+     "air_source": 231,
+     "demand_mw": 5848,
+     "geothermal_network": 114,
+     "ground_source": 235,
+     "heat_mw": 5541,
+     "t": "2026-12-01T21",
+     "temp_c": 8.2
+    },
+    {
+     "air_source": 250,
+     "demand_mw": 5427,
+     "geothermal_network": 121,
+     "ground_source": 249,
+     "heat_mw": 5869,
+     "t": "2026-12-01T22",
+     "temp_c": 7.7
     }
    ],
    "monthly": [
     {
-     "air_source": 229,
-     "demand_mw": 5233,
-     "geothermal_network": 114,
-     "ground_source": 234,
-     "heat_mw": 5513,
+     "air_source": 237,
+     "demand_mw": 5234,
+     "geothermal_network": 117,
+     "ground_source": 239,
+     "heat_mw": 5648,
      "t": "2025-11",
-     "temp_c": 8.2
+     "temp_c": 8.0
     },
     {
-     "air_source": 260,
+     "air_source": 259,
      "demand_mw": 5221,
      "geothermal_network": 124,
      "ground_source": 255,
-     "heat_mw": 6020,
+     "heat_mw": 6017,
      "t": "2025-12",
      "temp_c": 7.4
     },
@@ -6425,7 +6435,7 @@
      "demand_mw": 5495,
      "geothermal_network": 155,
      "ground_source": 317,
-     "heat_mw": 7486,
+     "heat_mw": 7482,
      "t": "2026-01",
      "temp_c": 5.1
     },
@@ -6434,7 +6444,7 @@
      "demand_mw": 5399,
      "geothermal_network": 130,
      "ground_source": 266,
-     "heat_mw": 6282,
+     "heat_mw": 6279,
      "t": "2026-02",
      "temp_c": 7.0
     },
@@ -6443,7 +6453,7 @@
      "demand_mw": 5080,
      "geothermal_network": 117,
      "ground_source": 240,
-     "heat_mw": 5661,
+     "heat_mw": 5658,
      "t": "2026-03",
      "temp_c": 8.0
     },
@@ -6452,7 +6462,7 @@
      "demand_mw": 4760,
      "geothermal_network": 97,
      "ground_source": 199,
-     "heat_mw": 4692,
+     "heat_mw": 4690,
      "t": "2026-04",
      "temp_c": 9.5
     },
@@ -6461,7 +6471,7 @@
      "demand_mw": 4514,
      "geothermal_network": 64,
      "ground_source": 132,
-     "heat_mw": 3117,
+     "heat_mw": 3116,
      "t": "2026-05",
      "temp_c": 12.6
     },
@@ -6506,24 +6516,33 @@
      "demand_mw": 5009,
      "geothermal_network": 74,
      "ground_source": 152,
-     "heat_mw": 3590,
+     "heat_mw": 3588,
      "t": "2026-10",
      "temp_c": 11.4
     },
     {
-     "air_source": 247,
-     "demand_mw": 5513,
-     "geothermal_network": 120,
-     "ground_source": 246,
-     "heat_mw": 5812,
+     "air_source": 240,
+     "demand_mw": 5516,
+     "geothermal_network": 118,
+     "ground_source": 241,
+     "heat_mw": 5691,
      "t": "2026-11",
-     "temp_c": 7.7
+     "temp_c": 7.9
+    },
+    {
+     "air_source": 94,
+     "demand_mw": 5663,
+     "geothermal_network": 57,
+     "ground_source": 117,
+     "heat_mw": 2756,
+     "t": "2026-12",
+     "temp_c": 12.6
     }
    ],
    "share": 0.2,
    "span": [
-    "2025-11-05T00",
-    "2026-11-29T12"
+    "2025-11-06T00",
+    "2026-12-01T22"
    ]
   },
   "heat_cost_series": {
@@ -7411,7 +7430,8 @@
      "2026-11-27",
      "2026-11-28",
      "2026-11-29",
-     "2026-11-30"
+     "2026-11-30",
+     "2026-12-01"
     ],
     "dhw_mode": [
      0.449,
@@ -8296,7 +8316,8 @@
      0.16,
      0.156,
      0.155,
-     0.16
+     0.16,
+     0.165
     ],
     "dhw_share": [
      0.461,
@@ -9181,7 +9202,8 @@
      0.139,
      0.153,
      0.161,
-     0.305
+     0.311,
+     0.306
     ],
     "ni": {
      "ashp": [
@@ -10065,6 +10087,7 @@
       11.84,
       11.01,
       11.59,
+      null,
       null,
       null,
       null
@@ -10952,6 +10975,7 @@
       0.16,
       null,
       null,
+      null,
       null
      ],
      "gas_boiler": [
@@ -11835,6 +11859,7 @@
       10.47,
       10.46,
       10.45,
+      null,
       null,
       null,
       null
@@ -12722,6 +12747,7 @@
       9.66,
       null,
       null,
+      null,
       null
      ],
      "network": [
@@ -13607,6 +13633,7 @@
       4.73,
       null,
       null,
+      null,
       null
      ],
      "oil_boiler": [
@@ -14490,6 +14517,7 @@
       12.23,
       12.22,
       12.21,
+      null,
       null,
       null,
       null
@@ -15379,6 +15407,7 @@
       14.37,
       null,
       null,
+      null,
       null
      ],
      "dhw_share": [
@@ -16262,6 +16291,7 @@
       1.0,
       1.0,
       1.0,
+      null,
       null,
       null,
       null
@@ -17149,6 +17179,7 @@
       11.6,
       null,
       null,
+      null,
       null
      ],
      "gshp": [
@@ -18032,6 +18063,7 @@
       12.4,
       12.4,
       12.4,
+      null,
       null,
       null,
       null
@@ -18919,6 +18951,7 @@
       6.87,
       null,
       null,
+      null,
       null
      ],
      "oil_boiler": [
@@ -19802,6 +19835,7 @@
       13.76,
       13.76,
       13.76,
+      null,
       null,
       null,
       null
@@ -20691,6 +20725,7 @@
       11.15,
       null,
       null,
+      null,
       null
      ],
      "dhw_share": [
@@ -21574,6 +21609,7 @@
       0.173,
       0.168,
       0.16,
+      null,
       null,
       null,
       null
@@ -22461,6 +22497,7 @@
       10.08,
       null,
       null,
+      null,
       null
      ],
      "gshp": [
@@ -23344,6 +23381,7 @@
       9.39,
       9.14,
       9.3,
+      null,
       null,
       null,
       null
@@ -24231,6 +24269,7 @@
       4.73,
       null,
       null,
+      null,
       null
      ],
      "oil_boiler": [
@@ -25114,6 +25153,7 @@
       11.65,
       11.64,
       11.63,
+      null,
       null,
       null,
       null
@@ -26003,6 +26043,7 @@
       11.06,
       null,
       null,
+      null,
       null
      ],
      "dhw_share": [
@@ -26886,6 +26927,7 @@
       0.0,
       0.0,
       0.0,
+      null,
       null,
       null,
       null
@@ -27773,6 +27815,7 @@
       10.24,
       null,
       null,
+      null,
       null
      ],
      "gshp": [
@@ -28656,6 +28699,7 @@
       9.21,
       8.92,
       9.15,
+      null,
       null,
       null,
       null
@@ -29543,6 +29587,7 @@
       4.32,
       null,
       null,
+      null,
       null
      ],
      "oil_boiler": [
@@ -30426,6 +30471,7 @@
       11.91,
       11.91,
       11.91,
+      null,
       null,
       null,
       null
@@ -31315,7 +31361,8 @@
       14.09,
       13.36,
       12.89,
-      10.29
+      10.23,
+      10.26
      ],
      "dhw_share": [
       0.449,
@@ -32200,7 +32247,8 @@
       0.16,
       0.156,
       0.155,
-      0.16
+      0.16,
+      0.165
      ],
      "gas_boiler": [
       15.67,
@@ -33085,7 +33133,8 @@
       15.79,
       15.78,
       15.78,
-      15.79
+      15.79,
+      15.8
      ],
      "gshp": [
       10.69,
@@ -33970,7 +34019,8 @@
       11.88,
       11.59,
       11.4,
-      10.34
+      10.32,
+      10.35
      ],
      "network": [
       6.94,
@@ -34855,6 +34905,7 @@
       6.39,
       6.18,
       6.04,
+      5.24,
       5.26
      ],
      "oil_boiler": [
@@ -35740,7 +35791,8 @@
       17.12,
       17.11,
       17.11,
-      17.12
+      17.12,
+      17.14
      ]
     },
     "roi_dhw": {
@@ -36627,9 +36679,11 @@
       18.16,
       17.73,
       17.46,
-      16.04
+      16.01,
+      16.01
      ],
      "dhw_share": [
+      1.0,
       1.0,
       1.0,
       1.0,
@@ -38397,6 +38451,7 @@
       17.52,
       17.52,
       17.52,
+      17.52,
       17.52
      ],
      "gshp": [
@@ -39282,6 +39337,7 @@
       15.76,
       15.76,
       15.76,
+      15.76,
       15.76
      ],
      "network": [
@@ -39650,6 +39706,7 @@
       9.8,
       9.8,
       9.8,
+      9.26,
       9.26,
       9.26,
       9.26,
@@ -41052,6 +41109,7 @@
       19.3,
       19.3,
       19.3,
+      19.3,
       19.3
      ]
     },
@@ -41939,7 +41997,8 @@
       13.13,
       12.45,
       12.01,
-      9.59
+      9.53,
+      9.57
      ],
      "dhw_share": [
       0.449,
@@ -42824,7 +42883,8 @@
       0.16,
       0.156,
       0.155,
-      0.16
+      0.16,
+      0.165
      ],
      "gas_boiler": [
       13.39,
@@ -43709,7 +43769,8 @@
       13.22,
       13.22,
       13.21,
-      13.22
+      13.22,
+      13.23
      ],
      "gshp": [
       10.0,
@@ -44594,6 +44655,7 @@
       11.07,
       10.8,
       10.62,
+      9.61,
       9.64
      ],
      "network": [
@@ -45479,6 +45541,7 @@
       6.39,
       6.18,
       6.04,
+      5.24,
       5.26
      ],
      "oil_boiler": [
@@ -46364,7 +46427,8 @@
       12.74,
       12.73,
       12.73,
-      12.74
+      12.74,
+      12.75
      ]
     },
     "roi_space": {
@@ -47251,9 +47315,11 @@
       13.32,
       12.56,
       12.05,
-      9.19
+      9.13,
+      9.13
      ],
      "dhw_share": [
+      0.0,
       0.0,
       0.0,
       0.0,
@@ -49021,6 +49087,7 @@
       15.46,
       15.46,
       15.46,
+      15.46,
       15.46
      ],
      "gshp": [
@@ -49906,7 +49973,8 @@
       11.14,
       10.82,
       10.6,
-      9.31
+      9.28,
+      9.28
      ],
      "network": [
       4.41,
@@ -50791,7 +50859,8 @@
       5.85,
       5.61,
       5.45,
-      4.5
+      4.47,
+      4.47
      ],
      "oil_boiler": [
       12.1,
@@ -51669,6 +51738,7 @@
       16.55,
       16.55,
       16.55,
+      16.71,
       16.71,
       16.71,
       16.71,
@@ -52562,6 +52632,7 @@
      5.82,
      null,
      null,
+     null,
      null
     ],
     "t_roi": [
@@ -53447,10 +53518,12 @@
      7.26,
      8.2,
      8.85,
-     12.58
+     12.66,
+     12.66
     ],
     "vol_ni": {
      "dhw": [
+      6.681,
       6.681,
       6.681,
       6.681,
@@ -55218,11 +55291,13 @@
       41.235,
       36.876,
       34.697,
-      15.255
+      14.775,
+      15.146
      ]
     },
     "vol_roi": {
      "dhw": [
+      15.552,
       15.552,
       15.552,
       15.552,
@@ -56990,12 +57065,13 @@
       95.986,
       85.839,
       80.766,
-      35.511
+      34.393,
+      35.256
      ]
     }
    },
    "encoding": "columnar-1",
-   "n": 883
+   "n": 884
   },
   "heat_emissions": {
    "grid_days": 14,
@@ -57053,20 +57129,20 @@
     "oil_boiler": 12.21
    },
    "roi": {
-    "ashp": 10.29,
-    "day": "2026-11-30",
+    "ashp": 10.26,
+    "day": "2026-12-01",
     "gap_days": 730,
-    "gap_median": 5.65,
-    "gap_now": 11.86,
-    "gas_boiler": 15.79,
+    "gap_median": 5.66,
+    "gap_now": 11.88,
+    "gas_boiler": 15.8,
     "geothermal_spf40": 5.26,
-    "gshp": 10.34,
-    "oil_boiler": 17.12
+    "gshp": 10.35,
+    "oil_boiler": 17.14
    }
   },
   "heat_gap_diagnostic": {
    "basis": "Standard tariffs, July 2026 pass (Power NI/UR review, ROI standard 24h rates) - dagger; time-of-use and night tariffs materially lower for heat-pump households. Oil prices live. ASHP SPF is modelled from each jurisdiction's HDD-weighted climate (Carnot-fraction, defrost derate, DHW share - all dagger), calibrated to GB field-trial medians. Kerosene 10.35 kWh/L; boiler efficiencies 82%/85% dagger. Challenge and input welcome at contact@causewaygt.com",
-   "fx_eur_gbp": 0.8349,
+   "fx_eur_gbp": 0.83543,
    "geo_spf": 4.0,
    "ni": {
     "ashp": 10.62,
@@ -57286,57 +57362,57 @@
     "year": 2024
    },
    "basis": "Scaffold estimator (dagger throughout) - annual anchors shaped by each jurisdiction's weekly HDD; SEAI 2024, DfE/NISRA, Causeway estimates. Oil, the island's majority heating fuel, is modelled from annual anchors, not metered - its weekly estimates carry a materially wider band than gas. Hot water is carried as a flat 22.4% of annual (SEAI National Heat Study, Aug 2026 re-anchoring); space heat follows the week's degree days. Bills are sector-blended: services gas and electricity, and all cooling, price at non-domestic rates (dagger, pending Eurostat band prices); oil prices identically across sectors. VAT convention: domestic rates include VAT (5% NI, 9% ROI), non-domestic rates exclude it, because businesses recover input VAT - Eurostat level 3 and level 2 respectively. NI gas and electricity are all-in rates at the Utility Regulator's own consumption basis, gas weighted across SSE Airtricity (Greater Belfast and West) and Firmus (Ten Towns) by regulated customer count; ROI is a standard unit rate without standing charges, so the two jurisdictions are internally consistent but not like-for-like at component level (open item). The Domestic rates in BOTH jurisdictions are all-in effective rates at a stated consumption, including VAT and standing charges - NI from the Utility Regulator's regulated bills, ROI from the Eurostat band price (S2 2024) stepped by the supplier announcements. The residual difference is scope rather than basis: NI is incumbent-weighted regulated, ROI a market-wide average including discounts, and the two do not bias in one direction (dagger). Cooling is the cold-economy census (dagger loads beside the CSO data-centre anchor), flat across the year with the comfort share following live overheating degree-hours once a season exists - a cold-economy scope, wider than comfort-only national cooling lines and not one-to-one comparable with them; the data-centre line counts cooling electricity (~14% of the fleet's draw, SEAI), not the whole draw, and delivered cooling uses the SEAI National Heat Study's useful-to-final ratios. Electricity emissions use the live all-island grid intensity when available. Challenge and input welcome at contact@causewaygt.com",
-   "bill_eur_m": 159.7,
-   "bill_gbp_m": 133.3,
+   "bill_eur_m": 149.7,
+   "bill_gbp_m": 125.1,
    "by_fuel": {
     "ambient": {
      "in_gwh": 0.0,
-     "useful_gwh": 18.1
+     "useful_gwh": 16.8
     },
     "electricity": {
-     "in_gwh": 84.4,
-     "useful_gwh": 84.4
+     "in_gwh": 79.2,
+     "useful_gwh": 79.2
     },
     "gas": {
-     "in_gwh": 298.6,
-     "useful_gwh": 253.8
+     "in_gwh": 280.1,
+     "useful_gwh": 238.1
     },
     "heatpump": {
-     "in_gwh": 9.8,
-     "useful_gwh": 9.8
+     "in_gwh": 9.1,
+     "useful_gwh": 9.1
     },
     "oil": {
-     "in_gwh": 684.1,
-     "useful_gwh": 560.9
+     "in_gwh": 642.0,
+     "useful_gwh": 526.5
     },
     "other": {
-     "in_gwh": 44.6,
-     "useful_gwh": 31.3
+     "in_gwh": 41.9,
+     "useful_gwh": 29.3
     },
     "peat": {
-     "in_gwh": 55.8,
-     "useful_gwh": 33.5
+     "in_gwh": 51.9,
+     "useful_gwh": 31.2
     }
    },
    "combined": {
     "bill_cold_eur_m": 31.9,
-    "bill_cold_gbp_m": 26.6,
-    "bill_eur_m": 191.6,
-    "bill_gbp_m": 159.9,
-    "bill_heat_eur_m": 159.7,
-    "bill_heat_gbp_m": 133.3,
+    "bill_cold_gbp_m": 26.7,
+    "bill_eur_m": 181.6,
+    "bill_gbp_m": 151.8,
+    "bill_heat_eur_m": 149.7,
+    "bill_heat_gbp_m": 125.1,
     "cold_gwh": 120.3,
     "emissions_cold_kt": 25.0,
-    "emissions_heat_kt": 278.0,
-    "emissions_kt_co2": 303.0,
-    "heat_gwh": 1177.2,
-    "indigenous_share_pct": 29.9,
-    "purchased_gwh": 1297.5,
-    "served_gwh": 1329.0
+    "emissions_heat_kt": 260.7,
+    "emissions_kt_co2": 285.7,
+    "heat_gwh": 1104.2,
+    "indigenous_share_pct": 30.7,
+    "purchased_gwh": 1224.5,
+    "served_gwh": 1267.4
    },
    "cooling": {
     "bill_eur_m": 31.9,
-    "bill_gbp_m": 26.6,
+    "bill_gbp_m": 26.7,
     "comfort_shaped_by_odh": false,
     "elec_gwh": 120.3,
     "emissions_kt_co2": 25.0,
@@ -57345,39 +57421,39 @@
    "ef_electricity_g_per_kwh": 207.9,
    "ef_electricity_source": "live grid intensity, 14-day mean",
    "elec_indigenous_source": "anchor (SEAI RES-E / DfE)",
-   "emissions_kt_co2": 278.0,
-   "hdd_week": 51.2,
-   "hdd_year": 1755.4,
-   "heat_delivered_gwh": 991.7,
-   "heat_purchased_gwh": 1177.2,
-   "indigenous_share_pct": 13.1,
+   "emissions_kt_co2": 260.7,
+   "hdd_week": 47.3,
+   "hdd_year": 1751.4,
+   "heat_delivered_gwh": 930.1,
+   "heat_purchased_gwh": 1104.2,
+   "indigenous_share_pct": 13.0,
    "ni": {
-    "bill_eur_m": 43.9,
-    "bill_gbp_m": 36.7,
+    "bill_eur_m": 41.9,
+    "bill_gbp_m": 35.0,
     "by_fuel": {
      "ambient": {
       "in_gwh": 0.0,
       "useful_gwh": 0.3
      },
      "electricity": {
-      "in_gwh": 27.4,
-      "useful_gwh": 27.4
+      "in_gwh": 26.1,
+      "useful_gwh": 26.1
      },
      "gas": {
-      "in_gwh": 89.6,
-      "useful_gwh": 76.2
+      "in_gwh": 85.5,
+      "useful_gwh": 72.7
      },
      "heatpump": {
       "in_gwh": 0.2,
       "useful_gwh": 0.2
      },
      "oil": {
-      "in_gwh": 213.7,
-      "useful_gwh": 175.2
+      "in_gwh": 204.0,
+      "useful_gwh": 167.3
      },
      "other": {
-      "in_gwh": 13.8,
-      "useful_gwh": 9.7
+      "in_gwh": 13.2,
+      "useful_gwh": 9.2
      },
      "peat": {
       "in_gwh": 0.0,
@@ -57387,18 +57463,18 @@
     "combined": {
      "bill_cold_eur_m": 6.6,
      "bill_cold_gbp_m": 5.5,
-     "bill_eur_m": 50.5,
-     "bill_gbp_m": 42.2,
-     "bill_heat_eur_m": 43.9,
-     "bill_heat_gbp_m": 36.7,
+     "bill_eur_m": 48.5,
+     "bill_gbp_m": 40.5,
+     "bill_heat_eur_m": 41.9,
+     "bill_heat_gbp_m": 35.0,
      "cold_gwh": 23.1,
      "emissions_cold_kt": 4.8,
-     "emissions_heat_kt": 80.4,
-     "emissions_kt_co2": 85.2,
-     "heat_gwh": 344.7,
-     "indigenous_share_pct": 16.8,
-     "purchased_gwh": 367.8,
-     "served_gwh": 336.7
+     "emissions_heat_kt": 76.7,
+     "emissions_kt_co2": 81.5,
+     "heat_gwh": 329.0,
+     "indigenous_share_pct": 17.2,
+     "purchased_gwh": 352.1,
+     "served_gwh": 323.6
     },
     "cooling": {
      "bill_eur_m": 6.6,
@@ -57409,163 +57485,163 @@
      "served_gwh": 47.8,
      "service_factor": 2.07
     },
-    "emissions_kt_co2": 80.4,
-    "hdd_week": 57.2,
-    "hdd_year": 1999.4,
-    "heat_delivered_gwh": 289.0,
-    "heat_purchased_gwh": 344.7,
+    "emissions_kt_co2": 76.7,
+    "hdd_week": 54.0,
+    "hdd_year": 1995.4,
+    "heat_delivered_gwh": 275.8,
+    "heat_purchased_gwh": 329.0,
     "indigenous_share_pct": 7.4,
     "peak_week": {
      "hdd": 99.0,
-     "heat_purchased_gwh": 555.5,
+     "heat_purchased_gwh": 556.4,
      "week_ending": "2026-01-09"
     },
-    "week_ending": "2026-11-30",
+    "week_ending": "2026-12-01",
     "what_if_20pct_geothermal": {
-     "bill_eur_m": 40.4,
-     "bill_gbp_m": 33.7,
-     "emissions_kt_co2": 67.3,
+     "bill_eur_m": 38.5,
+     "bill_gbp_m": 32.2,
+     "emissions_kt_co2": 64.2,
      "geothermal_spf": 4.0,
-     "heat_purchased_gwh": 290.2,
+     "heat_purchased_gwh": 277.0,
      "indigenous_share_pct": 23.2
     },
     "what_if_combined": {
      "bill_cold_eur_m": 5.7,
      "bill_cold_gbp_m": 4.7,
-     "bill_eur_m": 46.1,
-     "bill_gbp_m": 38.4,
-     "bill_heat_eur_m": 40.4,
-     "bill_heat_gbp_m": 33.7,
+     "bill_eur_m": 44.2,
+     "bill_gbp_m": 36.9,
+     "bill_heat_eur_m": 38.5,
+     "bill_heat_gbp_m": 32.2,
      "cold_gwh": 19.8,
      "emissions_cold_kt": 4.1,
-     "emissions_heat_kt": 67.3,
-     "emissions_kt_co2": 71.4,
-     "heat_gwh": 290.2,
-     "indigenous_share_pct": 30.9,
-     "purchased_gwh": 310.0
+     "emissions_heat_kt": 64.2,
+     "emissions_kt_co2": 68.3,
+     "heat_gwh": 277.0,
+     "indigenous_share_pct": 31.2,
+     "purchased_gwh": 296.8
     }
    },
    "peak_week": {
-    "heat_purchased_gwh": 2022.7,
+    "heat_purchased_gwh": 2026.8,
     "week_ending": "2026-01-09"
    },
    "roi": {
-    "bill_eur_m": 115.8,
-    "bill_gbp_m": 96.6,
+    "bill_eur_m": 107.8,
+    "bill_gbp_m": 90.1,
     "by_fuel": {
      "ambient": {
       "in_gwh": 0.0,
-      "useful_gwh": 17.8
+      "useful_gwh": 16.5
      },
      "electricity": {
-      "in_gwh": 57.0,
-      "useful_gwh": 57.0
+      "in_gwh": 53.1,
+      "useful_gwh": 53.1
      },
      "gas": {
-      "in_gwh": 209.0,
-      "useful_gwh": 177.6
+      "in_gwh": 194.6,
+      "useful_gwh": 165.4
      },
      "heatpump": {
-      "in_gwh": 9.6,
-      "useful_gwh": 9.6
+      "in_gwh": 8.9,
+      "useful_gwh": 8.9
      },
      "oil": {
-      "in_gwh": 470.4,
-      "useful_gwh": 385.7
+      "in_gwh": 438.0,
+      "useful_gwh": 359.2
      },
      "other": {
-      "in_gwh": 30.8,
-      "useful_gwh": 21.6
+      "in_gwh": 28.7,
+      "useful_gwh": 20.1
      },
      "peat": {
-      "in_gwh": 55.8,
-      "useful_gwh": 33.5
+      "in_gwh": 51.9,
+      "useful_gwh": 31.2
      }
     },
     "combined": {
      "bill_cold_eur_m": 25.3,
-     "bill_cold_gbp_m": 21.1,
-     "bill_eur_m": 141.1,
-     "bill_gbp_m": 117.7,
-     "bill_heat_eur_m": 115.8,
-     "bill_heat_gbp_m": 96.6,
+     "bill_cold_gbp_m": 21.2,
+     "bill_eur_m": 133.1,
+     "bill_gbp_m": 111.3,
+     "bill_heat_eur_m": 107.8,
+     "bill_heat_gbp_m": 90.1,
      "cold_gwh": 97.2,
      "emissions_cold_kt": 20.2,
-     "emissions_heat_kt": 197.6,
-     "emissions_kt_co2": 217.8,
-     "heat_gwh": 832.5,
-     "indigenous_share_pct": 34.4,
-     "purchased_gwh": 929.7,
-     "served_gwh": 992.3
+     "emissions_heat_kt": 184.0,
+     "emissions_kt_co2": 204.2,
+     "heat_gwh": 775.2,
+     "indigenous_share_pct": 35.3,
+     "purchased_gwh": 872.4,
+     "served_gwh": 943.8
     },
     "cooling": {
      "bill_eur_m": 25.3,
-     "bill_gbp_m": 21.1,
+     "bill_gbp_m": 21.2,
      "comfort_shaped_by_odh": false,
      "elec_gwh": 97.2,
      "emissions_kt_co2": 20.2,
      "served_gwh": 289.5,
      "service_factor": 2.98
     },
-    "emissions_kt_co2": 197.6,
-    "hdd_week": 49.0,
-    "hdd_year": 1675.2,
-    "heat_delivered_gwh": 702.7,
-    "heat_purchased_gwh": 832.5,
+    "emissions_kt_co2": 184.0,
+    "hdd_week": 44.9,
+    "hdd_year": 1671.2,
+    "heat_delivered_gwh": 654.3,
+    "heat_purchased_gwh": 775.2,
     "indigenous_share_pct": 15.4,
     "peak_week": {
      "hdd": 93.5,
-     "heat_purchased_gwh": 1467.2,
+     "heat_purchased_gwh": 1470.4,
      "week_ending": "2026-01-06"
     },
-    "week_ending": "2026-11-30",
+    "week_ending": "2026-12-01",
     "what_if_20pct_geothermal": {
-     "bill_eur_m": 104.3,
-     "bill_gbp_m": 87.1,
-     "emissions_kt_co2": 165.4,
+     "bill_eur_m": 97.1,
+     "bill_gbp_m": 81.1,
+     "emissions_kt_co2": 154.0,
      "geothermal_spf": 4.0,
-     "heat_purchased_gwh": 701.1,
+     "heat_purchased_gwh": 652.9,
      "indigenous_share_pct": 29.4
     },
     "what_if_combined": {
      "bill_cold_eur_m": 21.8,
      "bill_cold_gbp_m": 18.2,
-     "bill_eur_m": 126.1,
-     "bill_gbp_m": 105.3,
-     "bill_heat_eur_m": 104.3,
-     "bill_heat_gbp_m": 87.1,
+     "bill_eur_m": 118.9,
+     "bill_gbp_m": 99.3,
+     "bill_heat_eur_m": 97.1,
+     "bill_heat_gbp_m": 81.1,
      "cold_gwh": 83.6,
      "emissions_cold_kt": 17.4,
-     "emissions_heat_kt": 165.4,
-     "emissions_kt_co2": 182.8,
-     "heat_gwh": 701.1,
-     "indigenous_share_pct": 45.1,
-     "purchased_gwh": 784.7
+     "emissions_heat_kt": 154.0,
+     "emissions_kt_co2": 171.4,
+     "heat_gwh": 652.9,
+     "indigenous_share_pct": 45.9,
+     "purchased_gwh": 736.5
     }
    },
-   "week_ending": "2026-11-30",
+   "week_ending": "2026-12-01",
    "what_if_20pct_geothermal": {
-    "bill_eur_m": 144.7,
-    "bill_gbp_m": 120.8,
-    "emissions_kt_co2": 232.7,
+    "bill_eur_m": 135.6,
+    "bill_gbp_m": 113.3,
+    "emissions_kt_co2": 218.2,
     "geothermal_spf": 4.0,
-    "heat_purchased_gwh": 991.3,
+    "heat_purchased_gwh": 929.9,
     "indigenous_share_pct": 27.6
    },
    "what_if_combined": {
     "bill_cold_eur_m": 27.5,
     "bill_cold_gbp_m": 22.9,
-    "bill_eur_m": 172.2,
-    "bill_gbp_m": 143.7,
-    "bill_heat_eur_m": 144.7,
-    "bill_heat_gbp_m": 120.8,
+    "bill_eur_m": 163.1,
+    "bill_gbp_m": 136.2,
+    "bill_heat_eur_m": 135.6,
+    "bill_heat_gbp_m": 113.3,
     "cold_gwh": 103.4,
     "emissions_cold_kt": 21.5,
-    "emissions_heat_kt": 232.7,
-    "emissions_kt_co2": 254.2,
-    "heat_gwh": 991.3,
-    "indigenous_share_pct": 41.5,
-    "purchased_gwh": 1094.7
+    "emissions_heat_kt": 218.2,
+    "emissions_kt_co2": 239.7,
+    "heat_gwh": 929.9,
+    "indigenous_share_pct": 42.1,
+    "purchased_gwh": 1033.3
    }
   },
   "history": {
@@ -71007,34 +71083,34 @@
    "share_of_ni_heat_pct": 25.6
   },
   "roi_space_heat_regression": {
-   "baseload_gwh_per_day": 18.54,
+   "baseload_gwh_per_day": 18.57,
    "method": "within-month centred OLS (within-class centring)",
-   "n_days": 907,
-   "naive_slope_gwh_per_hdd": 4.029,
-   "r2_within_month": 0.635,
+   "n_days": 906,
+   "naive_slope_gwh_per_hdd": 4.03,
+   "r2_within_month": 0.634,
    "residual_se_gwh_per_day": 3.76,
-   "slope_gwh_per_hdd": 2.299
+   "slope_gwh_per_hdd": 2.295
   },
   "tightest_hour": {
    "added_mw": {
-    "air_source": 3250,
-    "geothermal_network": 1091,
-    "ground_source": 2238
+    "air_source": 3248,
+    "geothermal_network": 1090,
+    "ground_source": 2237
    },
    "air_c": 0.21,
    "basis": "Hourly useful heat from temp_ai degree hours (hot water flat, space heat degree-shaped), through a Carnot-fraction COP at each hour's own air temperature, NETTED of the resistive heating already in observed demand, added to observed all-island demand. Block is the de-rated dispatchable capacity (dagger); no panel drawn.",
    "block_mw": 8595,
    "ceiling_mw": 9713,
    "headroom_by_route_mw": {
-    "air_source": -717,
-    "geothermal_network": 1442,
-    "ground_source": 295
+    "air_source": -715,
+    "geothermal_network": 1443,
+    "ground_source": 296
    },
-   "headroom_mw": -717,
+   "headroom_mw": -715,
    "heat_vs_block_ratio": 1.23,
    "hour": "2026-01-05T18",
    "hour_cop_air": 2.47,
-   "hours_considered": 9348,
+   "hours_considered": 9382,
    "observed_mw": 7180,
    "observed_peak_mw": 7502,
    "routes_that_fit": [
@@ -71047,9 +71123,9 @@
     "ground_source": "2026-11-25T17"
    },
    "share_that_fits_pct": {
-    "air_source": 75.0,
-    "geothermal_network": 212.4,
-    "ground_source": 103.5
+    "air_source": 75.1,
+    "geothermal_network": 212.5,
+    "ground_source": 103.6
    },
    "spf": {
     "air_seasonal": 2.8,
@@ -71057,12 +71133,12 @@
     "network": 5.0
    },
    "total_mw": {
-    "air_source": 10430,
-    "geothermal_network": 8271,
-    "ground_source": 9418
+    "air_source": 10428,
+    "geothermal_network": 8270,
+    "ground_source": 9417
    },
-   "total_with_air_source_mw": 10429,
-   "useful_heat_mw": 10560,
+   "total_with_air_source_mw": 10427,
+   "useful_heat_mw": 10554,
    "wind_solar_mw": 1118
   },
   "vfm": {
@@ -73958,7 +74034,7 @@
    "status": "stale"
   },
   "ecb_fx": {
-   "eur_gbp": 0.8349,
+   "eur_gbp": 0.83543,
    "eur_gbp_daily": {
     "2025-02-03": 0.83136,
     "2025-02-04": 0.83188,
@@ -74426,7 +74502,8 @@
     "2026-11-25": 0.8373,
     "2026-11-26": 0.83755,
     "2026-11-27": 0.83504,
-    "2026-11-30": 0.8349
+    "2026-11-30": 0.8349,
+    "2026-12-01": 0.83543
    },
    "eur_gbp_semester": {
     "1999-S1": 0.67208,
@@ -74483,12 +74560,13 @@
     "2024-S2": 0.83883,
     "2025-S1": 0.84229,
     "2025-S2": 0.87073,
-    "2026-S1": 0.8672
+    "2026-S1": 0.8672,
+    "2026-S2": 0.84923
    },
-   "fetched_utc": "2026-11-30T15:30:25+00:00",
-   "gbp_eur": 1.19775,
-   "latest_day": "2026-11-30",
-   "rate_date": "2026-11-30",
+   "fetched_utc": "2026-12-01T22:42:01+00:00",
+   "gbp_eur": 1.19699,
+   "latest_day": "2026-12-01",
+   "rate_date": "2026-12-01",
    "source": "ECB euro foreign exchange reference rates (daily)",
    "status": "ok"
   },
@@ -75336,7 +75414,8 @@
      "2026-11-27": 136.74,
      "2026-11-28": 128.63,
      "2026-11-29": 122.09,
-     "2026-11-30": 127.55
+     "2026-11-30": 133.93,
+     "2026-12-01": 135.99
     },
     "ni": {
      "2026-06-19": 19.11,
@@ -75666,11 +75745,13 @@
      "2026-11-25": 117.54,
      "2026-11-26": 117.37,
      "2026-11-27": 113.0,
-     "2026-11-28": 107.55
+     "2026-11-28": 107.55,
+     "2026-11-29": 102.46,
+     "2026-11-30": 111.81
     }
    },
-   "fetched_utc": "2026-11-30T15:30:21+00:00",
-   "latest_day": "2026-11-30",
+   "fetched_utc": "2026-12-01T22:41:58+00:00",
+   "latest_day": "2026-12-01",
    "source": "EirGrid Smart Grid Dashboard (/api/chart/)",
    "status": "ok"
   },
@@ -75680,13 +75761,13 @@
     "18mo": "HISTORIC CARBON RETURNED",
     "24mo": "EMPTY on 2 attempts - treat as unavailable"
    },
-   "fetched_utc": "2026-11-30T15:36:18+00:00",
-   "latest_day": "2026-11-30",
+   "fetched_utc": "2026-12-01T22:43:20+00:00",
+   "latest_day": "2026-12-01",
    "source": "EirGrid Smart Grid Dashboard (probe, round 3)",
    "status": "ok"
   },
   "entsog_probe": {
-   "fetched_utc": "2026-11-30T15:35:10+00:00",
+   "fetched_utc": "2026-12-01T22:42:29+00:00",
    "greater_belfast_gwh_daily": {
     "2026-07-20": 4.22306,
     "2026-07-21": 4.827287,
@@ -75823,13 +75904,6 @@
     "2026-11-29": 16.520831,
     "2026-11-30": 7.443172
    },
-   "ie_points": [
-    "ITP-00090",
-    "ITP-00222",
-    "ITP-00495",
-    "UGS-00007",
-    "VTP-00005"
-   ],
    "latest_day": "2026-11-30",
    "moffat_combined_gwh_daily": {
     "2026-07-20": 136.2636,
@@ -76100,14 +76174,6 @@
     "2026-11-27": 281.586111,
     "2026-11-28": 197.858333
    },
-   "ni_candidate_points": [
-    "DIS-00015",
-    "DIS-00175",
-    "ITP-00077",
-    "ITP-00090",
-    "ITP-00222",
-    "ITP-00496"
-   ],
    "source": "ENTSOG Transparency Platform (probe, round 3)",
    "south_north_gwh_daily": {
     "2026-07-20": 1.317778,
@@ -76243,7 +76309,7 @@
     "2026-11-27": 0.0,
     "2026-11-28": 0.0
    },
-   "status": "ok",
+   "status": "lagging",
    "twynholm_snip_gwh_daily": {
     "2026-07-20": 32.623333,
     "2026-07-21": 31.0025,
@@ -76382,7 +76448,7 @@
    }
   },
   "gb_oil": {
-   "fetched_utc": "2026-11-30T15:30:57+00:00",
+   "fetched_utc": "2026-12-01T22:42:29+00:00",
    "flags": [
     "BoilerJuice site average of lowest quotes, not a survey average - basis differs from CCNI; ONS kj5u discontinued Jan 2025"
    ],
@@ -76556,9 +76622,10 @@
     "2026-11-27": 102.39,
     "2026-11-28": 100.49,
     "2026-11-29": 100.43,
-    "2026-11-30": 100.45
+    "2026-11-30": 100.45,
+    "2026-12-01": 100.83
    },
-   "latest_day": "2026-11-30",
+   "latest_day": "2026-12-01",
    "source": "BoilerJuice UK daily average (lowest quote per postcode district, incl 5% VAT)",
    "status": "ok"
   },
@@ -79577,7 +79644,7 @@
     "2026-03-30": 10.62,
     "2026-03-31": 10.21
    },
-   "fetched_utc": "2026-11-30T15:30:26+00:00",
+   "fetched_utc": "2026-12-01T22:42:02+00:00",
    "latest_day": "2026-03-31",
    "ldm_gwh": {
     "2018-01-01": 9.49,
@@ -91862,7 +91929,7 @@
     "2026-11-12": 11.675,
     "2026-11-13": 11.166,
     "2026-11-14": 8.743,
-    "2026-11-15": 8.922,
+    "2026-11-15": 8.92,
     "2026-11-16": 11.723,
     "2026-11-17": 10.415,
     "2026-11-18": 10.35,
@@ -91872,11 +91939,15 @@
     "2026-11-22": 8.659,
     "2026-11-23": 10.637,
     "2026-11-24": 10.826,
-    "2026-11-25": 11.541
+    "2026-11-25": 11.541,
+    "2026-11-26": 11.057,
+    "2026-11-27": 10.719,
+    "2026-11-28": 8.731,
+    "2026-11-29": 8.039
    },
-   "fetched_utc": "2026-11-30T15:30:48+00:00",
+   "fetched_utc": "2026-12-01T22:42:20+00:00",
    "jurisdiction_note": "DM/NDM carry no ROI prefix while LDM and Power Gen do - whether unprefixed series include NI exits is unconfirmed; regression remains on the confirmed-ROI calibration series until resolved",
-   "latest_day": "2026-11-25",
+   "latest_day": "2026-11-29",
    "ndm_gwh": {
     "2026-04-08": 24.134,
     "2026-04-09": 30.228,
@@ -92109,7 +92180,11 @@
     "2026-11-22": 36.95,
     "2026-11-23": 41.898,
     "2026-11-24": 41.127,
-    "2026-11-25": 44.872
+    "2026-11-25": 44.872,
+    "2026-11-26": 46.502,
+    "2026-11-27": 44.25,
+    "2026-11-28": 40.34,
+    "2026-11-29": 37.136
    },
    "roi_ldm_gwh": {
     "2026-04-08": 125.903,
@@ -92342,8 +92417,12 @@
     "2026-11-21": 103.413,
     "2026-11-22": 125.972,
     "2026-11-23": 135.034,
-    "2026-11-24": 166.755,
-    "2026-11-25": 177.435
+    "2026-11-24": 166.743,
+    "2026-11-25": 177.435,
+    "2026-11-26": 137.151,
+    "2026-11-27": 163.888,
+    "2026-11-28": 110.097,
+    "2026-11-29": 87.828
    },
    "roi_power_gen_gwh": {
     "2026-04-08": 108.766,
@@ -92577,10 +92656,14 @@
     "2026-11-22": 113.031,
     "2026-11-23": 120.891,
     "2026-11-24": 152.374,
-    "2026-11-25": 163.356
+    "2026-11-25": 163.356,
+    "2026-11-26": 123.612,
+    "2026-11-27": 150.24,
+    "2026-11-28": 97.056,
+    "2026-11-29": 75.11
    },
    "source": "Gas Networks Ireland Data Transparency - gasconsumption API, daily by market sector",
-   "status": "lagging",
+   "status": "ok",
    "total_ldm_gwh": {
     "2026-04-08": 171.578,
     "2026-04-09": 139.922,
@@ -92812,20 +92895,23 @@
     "2026-11-21": 158.979,
     "2026-11-22": 179.103,
     "2026-11-23": 199.635,
-    "2026-11-24": 237.422,
-    "2026-11-25": 252.934
+    "2026-11-24": 237.41,
+    "2026-11-25": 252.934,
+    "2026-11-26": 198.739,
+    "2026-11-27": 241.126,
+    "2026-11-28": 161.634,
+    "2026-11-29": 137.109
    },
    "unit_detection": "kWh->GWh"
   },
   "hdd": {
    "base_c": 15.5,
-   "fetched_utc": "2026-11-30T15:30:23+00:00",
+   "fetched_utc": "2026-12-01T22:41:59+00:00",
    "flags": [
     "Population weights are Causeway estimates"
    ],
    "forecast_tail": true,
    "hdd_island": {
-    "2023-10-07": 0.0,
     "2023-10-08": 0.0,
     "2023-10-09": 0.0,
     "2023-10-10": 0.0,
@@ -93975,10 +94061,10 @@
     "2026-11-27": 8.62,
     "2026-11-28": 7.71,
     "2026-11-29": 7.24,
-    "2026-11-30": 3.17
+    "2026-11-30": 3.07,
+    "2026-12-01": 3.14
    },
    "hdd_ni": {
-    "2023-10-07": 0.0,
     "2023-10-08": 0.0,
     "2023-10-09": 0.0,
     "2023-10-10": 0.0,
@@ -95128,10 +95214,10 @@
     "2026-11-27": 9.68,
     "2026-11-28": 8.88,
     "2026-11-29": 8.92,
-    "2026-11-30": 3.89
+    "2026-11-30": 3.75,
+    "2026-12-01": 4.02
    },
    "hdd_roi": {
-    "2023-10-07": 0.0,
     "2023-10-08": 0.0,
     "2023-10-09": 0.0,
     "2023-10-10": 0.0,
@@ -96281,9 +96367,10 @@
     "2026-11-27": 8.24,
     "2026-11-28": 7.3,
     "2026-11-29": 6.65,
-    "2026-11-30": 2.92
+    "2026-11-30": 2.84,
+    "2026-12-01": 2.84
    },
-   "latest_day": "2026-11-30",
+   "latest_day": "2026-12-01",
    "odh26_island": {
     "2026-06-15": 0.0,
     "2026-06-16": 0.0,
@@ -96453,12 +96540,12 @@
     "2026-11-27": 0.0,
     "2026-11-28": 0.0,
     "2026-11-29": 0.0,
-    "2026-11-30": 0.0
+    "2026-11-30": 0.0,
+    "2026-12-01": 0.0
    },
    "source": "ERA5 via Open-Meteo, population-weighted HDD",
    "status": "ok",
    "temp_island": {
-    "2023-10-07": 17.24,
     "2023-10-08": 16.35,
     "2023-10-09": 16.0,
     "2023-10-10": 16.56,
@@ -97608,10 +97695,10 @@
     "2026-11-27": 6.88,
     "2026-11-28": 7.79,
     "2026-11-29": 8.26,
-    "2026-11-30": 12.33
+    "2026-11-30": 12.43,
+    "2026-12-01": 12.36
    },
    "temp_ni": {
-    "2023-10-07": 16.61,
     "2023-10-08": 16.45,
     "2023-10-09": 17.12,
     "2023-10-10": 16.8,
@@ -98761,10 +98848,10 @@
     "2026-11-27": 5.82,
     "2026-11-28": 6.62,
     "2026-11-29": 6.58,
-    "2026-11-30": 11.61
+    "2026-11-30": 11.75,
+    "2026-12-01": 11.48
    },
    "temp_roi": {
-    "2023-10-07": 17.46,
     "2023-10-08": 16.32,
     "2023-10-09": 15.61,
     "2023-10-10": 16.48,
@@ -99914,12 +100001,13 @@
     "2026-11-27": 7.26,
     "2026-11-28": 8.2,
     "2026-11-29": 8.85,
-    "2026-11-30": 12.58
+    "2026-11-30": 12.66,
+    "2026-12-01": 12.66
    },
    "weights_note": "Population weights are current Causeway Energies estimates - challenge and input welcome at contact@causewaygt.com"
   },
   "oil_bulletin": {
-   "fetched_utc": "2026-11-30T15:30:35+00:00",
+   "fetched_utc": "2026-12-01T22:42:09+00:00",
    "flags": [
     "Bulletin heading is gas oil; treated as ROI heating-oil (kerosene) price level - Causeway judgement"
    ],
@@ -100262,7 +100350,7 @@
    "status": "ok"
   },
   "sem_mix": {
-   "fetched_utc": "2026-11-30T15:35:11+00:00",
+   "fetched_utc": "2026-12-01T22:42:30+00:00",
    "indigenous_share_daily": {
     "2026-06-25": 47.93,
     "2026-06-26": 46.75,
@@ -100391,44 +100479,46 @@
     "2026-10-29": 73.65,
     "2026-10-30": 62.63,
     "2026-10-31": 28.4,
-    "2026-11-01": 37.99,
+    "2026-11-01": 38.26,
     "2026-11-02": 35.34,
-    "2026-11-03": 22.38,
-    "2026-11-04": 33.72,
+    "2026-11-03": 22.44,
+    "2026-11-04": 33.49,
     "2026-11-05": 32.3,
     "2026-11-06": 14.96,
     "2026-11-07": 7.94,
     "2026-11-08": 18.24,
-    "2026-11-09": 64.15,
-    "2026-11-10": 58.49,
-    "2026-11-11": 47.48,
-    "2026-11-12": 43.55,
-    "2026-11-13": 15.64,
+    "2026-11-09": 64.34,
+    "2026-11-10": 58.65,
+    "2026-11-11": 47.05,
+    "2026-11-12": 43.8,
+    "2026-11-13": 15.91,
     "2026-11-14": 59.68,
     "2026-11-15": 38.32,
-    "2026-11-16": 54.02,
+    "2026-11-16": 52.67,
     "2026-11-17": 50.23,
     "2026-11-18": 42.39,
-    "2026-11-19": 27.73,
-    "2026-11-20": 16.78,
-    "2026-11-21": 59.84,
+    "2026-11-19": 28.02,
+    "2026-11-20": 16.56,
+    "2026-11-21": 60.13,
     "2026-11-22": 64.69,
-    "2026-11-23": 56.3,
-    "2026-11-24": 30.18,
-    "2026-11-25": 12.33,
-    "2026-11-26": 57.75,
-    "2026-11-27": 25.55,
-    "2026-11-28": 53.98,
-    "2026-11-29": 68.43
+    "2026-11-23": 56.4,
+    "2026-11-24": 29.76,
+    "2026-11-25": 12.28,
+    "2026-11-26": 58.24,
+    "2026-11-27": 25.33,
+    "2026-11-28": 56.59,
+    "2026-11-29": 68.84,
+    "2026-11-30": 73.89,
+    "2026-12-01": 61.52
    },
-   "latest_day": "2026-11-29",
+   "latest_day": "2026-12-01",
    "source": "energy-charts.info public_power IE - SEM all-island, half-hourly",
    "status": "ok"
   },
   "semopx": {
    "auction": "SEM-DA",
-   "dam_avg_eur_mwh": 202.22,
-   "dam_avg_gbp_mwh": 168.84,
+   "dam_avg_eur_mwh": 191.76,
+   "dam_avg_gbp_mwh": 160.39,
    "dam_hourly_added": 24,
    "dam_hourly_eur_mwh": {
     "2026-03-15T00": 22.61,
@@ -106622,23 +106712,47 @@
     "2026-11-28T20": 218.8,
     "2026-11-28T21": 192.98,
     "2026-11-28T22": 181.0,
-    "2026-11-28T23": 155.22
+    "2026-11-28T23": 155.22,
+    "2026-11-29T00": 139.87,
+    "2026-11-29T01": 96.0,
+    "2026-11-29T02": 144.11,
+    "2026-11-29T03": 152.7,
+    "2026-11-29T04": 136.42,
+    "2026-11-29T05": 132.28,
+    "2026-11-29T06": 150.53,
+    "2026-11-29T07": 170.73,
+    "2026-11-29T08": 203.25,
+    "2026-11-29T09": 205.0,
+    "2026-11-29T10": 202.07,
+    "2026-11-29T11": 197.3,
+    "2026-11-29T12": 199.98,
+    "2026-11-29T13": 207.91,
+    "2026-11-29T14": 225.97,
+    "2026-11-29T15": 240.57,
+    "2026-11-29T16": 246.48,
+    "2026-11-29T17": 243.9,
+    "2026-11-29T18": 247.0,
+    "2026-11-29T19": 240.31,
+    "2026-11-29T20": 220.71,
+    "2026-11-29T21": 212.67,
+    "2026-11-29T22": 193.0,
+    "2026-11-29T23": 168.69
    },
-   "fetched_utc": "2026-11-30T15:30:31+00:00",
-   "latest_day": "2026-11-28",
+   "fetched_utc": "2026-12-01T22:42:06+00:00",
+   "latest_day": "2026-11-29",
    "markets": {
     "NI-DA": {
-     "EUR": 202.22,
-     "GBP": 168.84
+     "EUR": 191.76,
+     "GBP": 160.39
     },
     "ROI-DA": {
-     "EUR": 202.22
+     "EUR": 191.76
     }
    },
-   "sem_fx_eur_gbp": 0.83493362,
+   "sem_fx_eur_gbp": 0.83640013,
    "source": "SEMOpx day-ahead market results - dual currency (EUR/GBP), incl. SEM trading-day FX rate",
    "status": "ok",
-   "trade_day": "2026-11-28"
+   "trade_day": "2026-11-29"
   }
  },
  "geo": {
