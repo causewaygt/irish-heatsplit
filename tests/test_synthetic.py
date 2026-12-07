@@ -2202,6 +2202,87 @@ def test_history_columnar_round_trip_is_exact():
     assert isinstance(packed["cols"]["ni"]["purchased_gwh"], list)
 
 
+def test_ccni_parses_an_html_table_not_only_an_embedded_chart():
+    """CCNI rendered its price chart from an embedded '"data":[[...]]'
+    array until mid-November 2026, then moved to a plain HTML data
+    table. The array vanished: a live page of 549,776 characters on
+    7 December 2026 held ZERO occurrences of that pattern while still
+    carrying every daily price up to that morning. feed_ccni_oil
+    raised, ccni_oil went stale on 17 November, and the NI side of the
+    cost panel ran blind for three weeks before anyone noticed.
+
+    The fixture is the real markup, trimmed: the same thead/tbody, the
+    same dd/mm/yyyy dates, the same thousands separator, and the same
+    second table of dated links lower down the page."""
+    import build as B, pathlib
+    html = (pathlib.Path(__file__).parent / "fixtures"
+            / "ccni_daily_table_page.html").read_text()
+    # the old path finds nothing - that IS the outage
+    assert B.extract_chart_data_arrays(html) == []
+    tables = B.extract_litre_tables(html)
+    assert len(tables) == 1, "only the litre-labelled table is taken"
+    assert tables[0][0] == ["", "300 litres", "500 litres", "900 litres"]
+    series = B.parse_ccni_series(html)
+    for k in ("300l", "500l", "900l"):
+        assert len(series[k]) == 6, k
+    assert series["900l"]["2026-12-07"] == 843.03
+    # the thousands separator must survive: float("1,009.93") raises,
+    # so an uncleaned cell is silently dropped rather than failing
+    assert series["900l"]["2026-03-06"] == 1009.93
+    # dates must not be mangled by the numeric cleaning
+    assert "2026-02-26" in series["900l"]
+    assert not any(d.startswith("26022026") for d in series["900l"])
+    # and the frozen ticker reproduces exactly, which is what ties this
+    # fixture to the live failure: 909.89 over 900 L is 101.1 p/L, the
+    # figure the public page showed for three weeks
+    assert round(series["900l"]["2026-11-17"] * 100 / 900, 1) == 101.1
+
+
+def test_an_absent_sub_object_does_not_come_back_as_nulls():
+    """The test above is right about SCALARS and the reasoning does not
+    carry to sub-objects. For a scalar the null IS the value. For a
+    sub-object the KEY is the claim that the row was priced, so writing
+    it back turns a row the pipeline refused into a row priced at null.
+
+    That is not hypothetical. On the 2026-12-06 build the NI oil feed
+    had been stale since 17 November, derive_heat_cost_series correctly
+    stopped setting row["ni"] once NI_OIL_HOLD_DAYS passed, and the
+    codec handed nine refused days back as nulls. The front end read
+    null as zero: the five NI cost lines dropped to the axis, the
+    heat-weighted oil mean printed 116 against a true 134, and the
+    panel's note read "Tax and levies are GBP 0 - NaN% of it".
+
+    Every guard downstream was already correct - costPanel filters on
+    `r[key]`, the renderer skips rows without it. The codec defeated
+    all of them at once by making absence indistinguishable from
+    presence."""
+    import build as B
+    rows = [
+        {"day": "2026-11-27",
+         "roi": {"oil_boiler": 17.11, "ashp": 11.0},
+         "ni": {"oil_boiler": 12.21, "ashp": 9.1},
+         "vol_ni": {"space": 40.0, "dhw": 6.7}},
+        # priced in the Republic, REFUSED in the North - no "ni" key
+        {"day": "2026-11-28",
+         "roi": {"oil_boiler": 17.11, "ashp": 11.0},
+         "vol_ni": {"space": 36.9, "dhw": 6.7}},
+        {"day": "2026-11-29",
+         "roi": {"oil_boiler": 17.11, "ashp": 11.0},
+         "vol_ni": {"space": 34.7, "dhw": 6.7}},
+    ]
+    back = B.expand_history(B.compact_history(rows))
+    assert back == rows, "the round trip must be exact, absence included"
+    assert "ni" not in back[1] and "ni" not in back[2]
+    assert back[0]["ni"]["oil_boiler"] == 12.21
+    # the jurisdiction priced throughout is untouched
+    assert all("roi" in r for r in back)
+    # volumes do not depend on an oil price and stay on every day
+    assert all("vol_ni" in r for r in back)
+    # and it is a fixed point, so a rebuild reading its own previous
+    # output does not drift
+    assert B.expand_history(B.compact_history(back)) == back
+
+
 def test_history_codec_accepts_the_legacy_list():
     """index.html deploys immediately, data.json only at the next
     build, so for up to a day each side reads the other's previous
@@ -3022,19 +3103,60 @@ def test_ex_tax_strips_vat_first_then_carbon():
     assert abs(B.ex_tax(128.0, "roi", "oil", "2026-08-10") - wrong) > 2.0
 
 
-def test_carbon_step_lands_on_14_october_not_1_may():
-    """Ireland's carbon increase on non-propellant fuels normally
-    lands on 1 May; for 2026 it was postponed to 14 October. That is a
-    discontinuity in the middle of the record, so assuming the usual
-    date would misprice five months of it."""
+def test_the_14_october_2026_step_is_a_cut_not_a_rise():
+    """Ireland's carbon change on non-propellant fuels normally lands
+    on 1 May; for 2026 it was postponed to 14 October. This test used
+    to assert a RISE to EUR 71 on that date. It never happened: Budget
+    2027 (6 Oct 2026) cancelled it and cut the charge on kerosene and
+    natural gas to EUR 48.50, and Finance (No.2) Bill 2026 commenced
+    the cut on 14 October - the same date.
+
+    Left unamended, the table charged EUR 71/t from 14 October against
+    a true EUR 48.50 and kept climbing to EUR 100 by 2030. For eight
+    weeks the ex-tax strip over-removed 5.70 c/L on kerosene, and the
+    price chart annotated a rise that had been cancelled.
+
+    The direction is the point: every assertion below was once the
+    other way round."""
     import build as B
     before = B.carbon_for("2026-05-02")
     after = B.carbon_for("2026-10-20")
     assert before["eur_per_tonne"] == 63.50
-    assert after["eur_per_tonne"] == 71.00
+    assert after["eur_per_tonne"] == 48.50
     assert B.carbon_for("2026-10-13")["eur_per_tonne"] == 63.50
-    assert after["kerosene_c_per_l"] > before["kerosene_c_per_l"]
-    assert after["gas_c_per_kwh"] > before["gas_c_per_kwh"]
+    assert after["kerosene_c_per_l"] < before["kerosene_c_per_l"]
+    assert after["gas_c_per_kwh"] < before["gas_c_per_kwh"]
+    # Finance (No.2) Bill 2026 publishes the reduced rates directly:
+    # EUR 122.83 per 1,000 L on kerosene and EUR 8.77 per MWh on gas.
+    # The anchored derivation must reproduce both.
+    assert abs(after["kerosene_c_per_l"] - 12.283) < 0.005
+    assert abs(after["gas_c_per_kwh"] - 0.877) < 0.0005
+    # the cancelled escalator must be gone entirely, not just its head
+    rates = {r for _, r in B._CARBON_PER_TONNE}
+    for dead in (71.00, 78.50, 86.00, 93.50, 100.00):
+        assert dead not in rates, dead
+    assert B.carbon_for("2030-06-01")["eur_per_tonne"] == 48.50
+
+
+def test_no_chart_annotation_announces_the_cancelled_carbon_rise():
+    """EVENTS is drawn on the price panel. It carried a 14 Oct 2026
+    annotation reading "Carbon tax EUR 63.50 -> EUR 71/t - heating
+    fuels (due)" - on the exact date the charge was cut instead. The
+    table was the arithmetic; this was the page telling readers the
+    opposite of what happened, for eight weeks.
+
+    The 2025-10-08 motor-fuels annotation is historically correct and
+    stays: transport did take EUR 71, and is not in this table."""
+    import build as B
+    for e in B.EVENTS:
+        lab = e["label"].lower()
+        if "carbon" in lab and "heating" in lab:
+            assert "71" not in lab, lab
+            assert "due" not in lab, lab
+    assert any(e["date"] == "2026-10-14" and "48.50" in e["label"]
+               for e in B.EVENTS), "the cut is not annotated"
+    ds = [e["date"] for e in B.EVENTS]
+    assert ds == sorted(ds), ds
 
 
 def test_the_border_gap_is_a_tax_wedge_not_a_market_gap():
@@ -3079,9 +3201,9 @@ def test_carbon_table_refuses_dates_before_it_starts():
     assert B.carbon_for("2024-04-20")["eur_per_tonne"] == 48.50
     assert B.carbon_for("2024-06-01")["eur_per_tonne"] == 56.00
     assert B.carbon_for("2025-06-01")["eur_per_tonne"] == 63.50
-    # the 2026 step is October, not May
+    # the 2026 step is October, not May - and it is a cut, not a rise
     assert B.carbon_for("2026-08-10")["eur_per_tonne"] == 63.50
-    assert B.carbon_for("2026-10-20")["eur_per_tonne"] == 71.00
+    assert B.carbon_for("2026-10-20")["eur_per_tonne"] == 48.50
     # before the table: refuse, and let the refusal propagate
     assert B.carbon_for("2019-01-01") is None
     assert B.ex_tax(100.0, "roi", "oil", "2019-01-01") is None

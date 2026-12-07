@@ -362,6 +362,87 @@ ok(Array.isArray(expanded) && expanded.length === cols.n,
 ok(expanded[0].day && expanded[0].vol_roi &&
    typeof expanded[0].vol_roi.space === "number",
    "nested route and volume blocks survive the expansion");
+
+// ---- THE METHOD FOLD MUST NAME THE CARBON RATE IN FORCE ------------
+// The ex-tax strip removes a carbon charge from an observed retail
+// price, so the rate it uses is a claim about the reader's own bill.
+// Budget 2027 cancelled the rise to EUR 71 and cut the charge to
+// EUR 48.50, commenced 14 October 2026. Until this was fixed the
+// pipeline stripped EUR 71 and the chart annotated the cancelled
+// rise. Pin the page's wording to the rate the pipeline applies.
+{
+  ok(/carbon component is \\u20ac48\.50 a tonne/.test(html),
+     "the method fold names the carbon rate the strip uses");
+  ok(/since 14 October 2026/.test(html),
+     "and the date it came into force");
+  ok(!/\\u20ac71 for heating fuels[^<]*due/i.test(html),
+     "and does not still describe the cancelled rise as due");
+  ok(/12\.28 c\/L/.test(html) && /0\.88 c\/kWh/.test(html),
+     "with the per-unit figures Finance (No.2) Bill 2026 publishes");
+}
+
+// ---- ABSENCE MUST SURVIVE THE EXPANSION TOO ------------------------
+// The two checks above prove a sub-object that IS there comes back.
+// Nothing proved that a sub-object that is NOT there stays away, and
+// that is the whole bug: compact_history encodes a row with no "ni"
+// as a column of nulls, expandHistory wrote the key back, and a day
+// the pipeline REFUSED to price returned as a day priced at null.
+//
+// What that cost, on the 2026-12-06 build: the NI oil feed had been
+// stale since 17 Nov, derive_heat_cost_series correctly stopped
+// setting row["ni"] after NI_OIL_HOLD_DAYS, and nine refused days
+// came back as zeros. costPanel's own filter(r => r[key]) passed
+// them because the object was truthy, the five NI cost lines fell to
+// the axis, the heat-weighted oil mean printed 116 against a true
+// 134, and the note read "Tax and levies are GBP 0 - NaN% of it".
+// Every downstream guard was already written correctly. The decoder
+// defeated all of them at once.
+{
+  const payload = {
+    encoding: "columnar", n: 3,
+    cols: {
+      day: ["2026-11-27", "2026-11-28", "2026-11-29"],
+      roi: {oil_boiler: [17.1, 17.1, 17.1], ashp: [11.0, 11.0, 11.0]},
+      // priced on day one only - days two and three were refused
+      ni: {oil_boiler: [12.21, null, null], ashp: [9.1, null, null]},
+      vol_ni: {space: [40.0, 36.9, 34.7], dhw: [6.7, 6.7, 6.7]},
+    },
+  };
+  const rows = expandHistory(payload);
+  ok(rows.length === 3, "a mixed payload expands to one row per day");
+  ok("ni" in rows[0] && rows[0].ni.oil_boiler === 12.21,
+     "the priced day keeps its jurisdiction block");
+  ok(!("ni" in rows[1]) && !("ni" in rows[2]),
+     "and the refused days do NOT get one invented for them");
+  ok(rows.filter(r => r.ni).length === 1,
+     "so the panel's own filter(r => r[key]) drops them, as it was "
+     + "always written to");
+  ok(rows.every(r => r.roi && typeof r.roi.oil_boiler === "number"),
+     "the jurisdiction that IS priced throughout is untouched");
+  ok(rows.every(r => r.vol_ni && typeof r.vol_ni.space === "number"),
+     "and volumes stay on every day, including the refused ones - "
+     + "they do not depend on an oil price");
+  // The arithmetic the page actually does, on the rows it keeps.
+  const kept = rows.filter(r => r.ni);
+  let num = 0, den = 0;
+  kept.forEach(r => {
+    const w = r.vol_ni.space + r.vol_ni.dhw;
+    num += r.ni.oil_boiler * 10 * w; den += w;
+  });
+  ok(Math.abs(num / den - 122.1) < 0.05,
+     "the heat-weighted mean is taken over priced days only - a null "
+     + "read as zero while keeping its December weight is what "
+     + "printed 116 for a true 134");
+  // A sub-object of genuine nulls is indistinguishable from absence,
+  // and that is accepted: route_cost_useful and day_delivered_heat
+  // return numbers or the key is never set. Pin the assumption so a
+  // future block that can emit real nulls has to come here first.
+  const allNull = expandHistory({
+    encoding: "columnar", n: 1, cols: {day: ["2026-11-27"],
+                                       ni: {oil_boiler: [null]}}});
+  ok(!("ni" in allNull[0]),
+     "an all-null sub-object is read as absent, by design");
+}
 reset();
 drawVol(expanded, "roi", GEOM);
 ok(/<svg/.test(DOM.volChart.innerHTML) &&
@@ -505,9 +586,18 @@ ok(order.indexOf("archetypes") > order.indexOf("footnotes"),
   ok(/onerror=/.test(html),
      "with a fallback so a missing image says so instead of "
      + "rendering a blank white panel");
-  ok(/\.archfig\{background:#fff/.test(html),
-     "presented as a white figure card, because the diagram is "
-     + "authored on white and its own labels need it");
+  // REVERSED, deliberately. The figure was once presented on a white
+  // card because the diagram was authored on white. It was then
+  // re-exported on transparent, and the card came back as a rounded
+  // white box floating on the dark page. The assertion was never
+  // updated with the CSS, so this suite has been failing HARD at this
+  // line - which is how a payload bug that drove the NI cost lines to
+  // zero reached the public page with 81 checks passing above it.
+  ok(!/\.archfig\{[^}]*background:#fff/.test(html),
+     "with no white card behind it - the diagram is authored on "
+     + "transparent and the page around it is dark");
+  ok(/\.archfig figcaption\{color:#fff/.test(html),
+     "and a white caption, for the same reason");
 }
 // PNG EXPORT IS ONE FUNCTION, three buttons. Panels 3 and 5 pass
 // their own charts and titles rather than carrying copies of the
