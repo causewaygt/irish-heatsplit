@@ -51,7 +51,7 @@ import requests
 # move - the panels are changing weekly and an x that tracked every
 # new one would say nothing. The "Under Construction" label on the
 # masthead and this freeze come off together.
-PIPELINE_VERSION = "6.1.0"
+PIPELINE_VERSION = "6.2.0"
 # 5.25.0: THE DEMAND SERIES DEFINITION, WRITTEN DOWN AND ENFORCED.
 #   EirGrid's demandactual is "the electricity production required to
 #   meet national electricity consumption" - so grid-connected solar
@@ -1053,8 +1053,15 @@ EVENTS = [
      "label": "Heating-fuel carbon increase postponed"},
     {"date": "2026-07-13", "jur": "ROI",
      "label": "Heat Bill advanced \u2013 district heating framework"},
+    # THE RISE NEVER HAPPENED. Budget 2027 (6 Oct 2026) cancelled
+    # the step to EUR 71 for heating fuels and cut the charge to
+    # EUR 48.50; Finance (No.2) Bill 2026 commenced the cut on
+    # 14 October 2026, the same date. The annotation that stood
+    # here announced the cancelled RISE on the date the CUT
+    # landed, and called it "(due)" for eight weeks after it had
+    # ceased to be due.
     {"date": "2026-10-14", "jur": "ROI",
-     "label": "Carbon tax \u20ac63.50\u2192\u20ac71/t \u2013 heating fuels (due)"},
+     "label": "Carbon tax \u20ac63.50\u2192\u20ac48.50/t \u2013 heating fuels"},
 ]
 
 # Value-level caveats, distinct from fetch status - machine-carried nuance.
@@ -1718,10 +1725,63 @@ def extract_chart_data_arrays(page_html: str) -> list:
     return out
 
 
+def extract_litre_tables(page_html: str) -> list:
+    """
+    Litre-labelled HTML data tables, as [[header], [row], ...].
+
+    WHY THIS EXISTS. Until mid-November 2026 the Consumer Council
+    rendered its price chart from an embedded '"data":[[...]]' array,
+    which extract_chart_data_arrays above reads. CCNI then moved to a
+    plain HTML data table and the array vanished: a live page of
+    549,776 characters on 7 December 2026 contained ZERO occurrences
+    of that pattern while still carrying every daily price, up to and
+    including that morning's. feed_ccni_oil raised, the feed went
+    stale on 17 November, and the NI side of the cost panel ran blind
+    for three weeks.
+
+    Returned in exactly the shape extract_chart_data_arrays gives, so
+    parse_ccni_series's column mapping, date parsing and float()
+    conversion are untouched and either source feeds them equally.
+    """
+    out = []
+    for tm in re.finditer(r"<table[^>]*>(.*?)</table>", page_html,
+                          re.S | re.I):
+        inner = tm.group(1)
+        if "litre" not in inner.lower():
+            continue
+        rows = []
+        for rm in re.finditer(r"<tr[^>]*>(.*?)</tr>", inner, re.S | re.I):
+            cells = []
+            for cm in re.finditer(r"<t[hd][^>]*>(.*?)</t[hd]>",
+                                  rm.group(1), re.S | re.I):
+                txt = html_mod.unescape(
+                    re.sub(r"<[^>]+>", " ", cm.group(1))).strip()
+                # CCNI prints thousands separators ("1,009.93") and, in
+                # the dated table lower down the page, a currency
+                # symbol. float() rejects both. Clean only cells that
+                # are plainly numeric - no letters, so "300 litres"
+                # survives for the header match, and no slash, so
+                # "26/02/2026" is not mangled into 26022026.
+                if txt and not re.search(r"[A-Za-z/]", txt):
+                    bare = re.sub(r"[^0-9.]", "", txt)
+                    if bare:
+                        txt = bare
+                cells.append(txt)
+            if cells:
+                rows.append(cells)
+        if len(rows) > 1:
+            out.append(rows)
+    return out
+
+
 def parse_ccni_series(page_html: str) -> dict:
-    """{"300l": {iso: gbp}, ...} from litre-labelled embedded charts."""
+    """{"300l": {iso: gbp}, ...} from litre-labelled embedded charts
+    OR from a litre-labelled HTML data table. CCNI has published both
+    shapes; taking either means a change of rendering costs reach, not
+    the whole feed."""
     series = {"300l": {}, "500l": {}, "900l": {}}
-    for arr in extract_chart_data_arrays(page_html):
+    for arr in (extract_chart_data_arrays(page_html)
+                + extract_litre_tables(page_html)):
         if not arr or not isinstance(arr[0], list):
             continue
         header = [str(c).lower() for c in arr[0]]
@@ -4199,8 +4259,32 @@ def expand_history(doc):
         for k, v in cols.items():
             if isinstance(v, dict):
                 sub = rows(v)
+                # ABSENCE MUST SURVIVE THE ROUND TRIP. compact_history
+                # encodes a row that never carried this sub-object as
+                # {} and then as a column of nulls, so writing the key
+                # back unconditionally invents an object where the
+                # pipeline deliberately put nothing. The note below is
+                # right for SCALARS and wrong here: for a scalar the
+                # null IS the value, for a sub-object the key itself
+                # is the claim that the day was priced.
+                #
+                # Cost: on 2026-12-06 the NI oil feed had been stale
+                # since 17 Nov, derive_heat_cost_series correctly
+                # stopped setting row["ni"] after NI_OIL_HOLD_DAYS,
+                # and this turned nine refused days back into days
+                # priced at null. The panel's filter(r -> r[key])
+                # passed them, null read as zero, the lines fell to
+                # the axis, the heat-weighted oil mean printed 116
+                # against a true 134, and the note read "Tax and
+                # levies are GBP 0 - NaN% of it".
+                #
+                # A sub-object whose every leaf is None can only come
+                # from absence: route_cost_useful and
+                # day_delivered_heat return numbers, or the key is
+                # never set at all.
                 for i in range(n):
-                    out[i][k] = sub[i]
+                    if any(x is not None for x in sub[i].values()):
+                        out[i][k] = sub[i]
             else:
                 # Nulls are written back, not skipped. ef_electricity
                 # is legitimately None in a week with too few carbon
@@ -7755,7 +7839,25 @@ def derive_cool(feeds, anchors=None):
 #
 # THE STEP THAT IS COMING. Ireland's carbon increase on non-propellant
 # fuels normally lands on 1 May; for 2026 it was postponed to 14
-# October, when the charge moves from EUR 63.50 to EUR 71.00 a tonne.
+# October. It never happened. Budget 2027, announced on 6 October
+# 2026, CANCELLED the rise to EUR 71.00 for heating fuels and CUT the
+# charge on kerosene and natural gas to EUR 48.50 a tonne, held there
+# until 2030. Finance (No.2) Bill 2026 commenced the reduced rate on
+# 14 October 2026 - the very date the rise would have landed.
+#
+# So the charge FELL on a date this table had recorded as a rise, and
+# every row after it was deleted. Between 14 October and 7 December
+# 2026 the site stripped EUR 71/t out of Irish retail prices against
+# a true EUR 48.50 - over-removing 5.70 c/L on kerosene before VAT,
+# for eight weeks, silently.
+#
+# Transport fuels and solid fuels are NOT in this table and keep
+# escalators of their own: petrol and diesel deferred to 1 May 2027
+# then a further rise on 13 October 2027; solid fuels deferred to
+# 1 May 2027 and then a double step to EUR 78.50. This table prices
+# kerosene and natural gas only, which is exactly the pair the cut
+# covers, so no split is needed.
+#
 # That is a discontinuity in the middle of the record, so it is a
 # dated table rather than a constant.
 # The carbon component scales linearly with the charge per tonne, so
@@ -7776,9 +7878,20 @@ _CARBON_PER_TONNE = [
     ("2020-05-01", 26.00), ("2021-05-01", 33.50), ("2022-05-01", 41.00),
     ("2023-05-01", 48.50), ("2024-05-01", 56.00), ("2025-05-01", 63.50),
     # Normally 1 May; for 2026 the non-propellant step was postponed
-    # to 14 October, so this row is the exception that proves the rule.
-    ("2026-10-14", 71.00), ("2027-05-01", 78.50), ("2028-05-01", 86.00),
-    ("2029-05-01", 93.50), ("2030-05-01", 100.00),
+    # to 14 October - and then became a CUT rather than a rise.
+    # Finance (No.2) Bill 2026, sections 38-40. The Bill's own figures
+    # check the derivation below: EUR 122.83 per 1,000 L on kerosene
+    # (12.283 c/L against 16.081 x 48.5/63.5 = 12.282) and EUR 8.77
+    # per MWh on gas (0.877 c/kWh against 1.148 x 48.5/63.5 = 0.8767).
+    #
+    # 48.50 appearing twice is not a typo. The charge was EUR 48.50 in
+    # 2023-24, climbed to 63.50, and has now been returned to where it
+    # was three years ago.
+    ("2026-10-14", 48.50),
+    # Finance Act 2020 legislated 78.50, 86.00, 93.50 and 100.00 from
+    # here to 2030. Budget 2027 cancelled all of them for these two
+    # fuels, so they are DELETED rather than commented out - a row
+    # left in the list is a row that gets applied.
 ]
 CARBON_STEPS = [(d, r, round(16.081 * r / 63.50, 3),
                  round(1.148 * r / 63.50, 4)) for d, r in _CARBON_PER_TONNE]
