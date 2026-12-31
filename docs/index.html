@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- IRISH HEAT SPLIT - SITE_VERSION 6.6.4
+<!-- IRISH HEAT SPLIT - SITE_VERSION 6.8.0
      x.y.z - x new source/panel, y source update, z wording/format.
      Causeway Energies - sibling of causewaygt.github.io/uk-heatsplit -->
 <html lang="en">
@@ -36,6 +36,14 @@
      test that checked the text existed. One step below --ink, so
      ticks read clearly while the white axis titles still lead. */
   --ink2:#D6DEDB;
+  /* THE TOP CARD'S PAID BAR, 31 Dec 2026. Not a new colour: it is the
+     oil-boiler line from COST_ROUTES, lifted to a variable so the card
+     and panel 2 cannot drift apart. Oil is 62% of Northern Ireland's
+     building heat and 56% of the Republic's, so the bar for what the
+     island pays today is drawn in the colour of the fuel most of it is
+     actually paid to. The geothermal bar takes --amber, the gas-boiler
+     colour, and the saving between them takes --green. */
+  --ember:#E4572E;
 }
 html{font-size:17px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -329,6 +337,138 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
   .segbtn{transition:border-color .15s,color .15s}
 }
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* ===================================================================
+   THE TOP CARD, 31 Dec 2026 - ported from the UK sibling's 9.6x work.
+   It replaces the six-figure frontispiece, for the reason the UK
+   recorded when it removed its own: six numbers of equal visual weight
+   is a list, not a case - nothing is foregrounded, so a reader picks
+   their own headline or none.
+   One question, one answer, and the two bars that make the answer
+   visible rather than only readable.
+
+   WHAT IS IRISH ABOUT IT. The UK card carries a window toggle alone,
+   because Britain is one jurisdiction. Here the subject of the question
+   and the currency both move with a jurisdiction toggle as well, so the
+   card reads "the island", "Northern Ireland" or "the Republic", in
+   euro, euro and sterling. Both toggles drive panel 1's own state - see
+   askCard() - so the card and the panel can never disagree.
+   =================================================================== */
+.ask{font-size:clamp(1.35rem,3.4vw,1.85rem);line-height:1.26;
+     font-weight:700;margin:16px 0 0;max-width:46ch;
+     text-transform:none;letter-spacing:0}
+.ask em{font-style:normal;color:var(--green)}
+.askjur{display:flex;gap:6px;flex-wrap:wrap;align-items:center;
+        margin:18px 0 0}
+.askjur > span{font-size:11px;letter-spacing:.1em;color:var(--faint);
+               margin-right:4px}
+.askwin{display:flex;gap:6px;margin:16px 0 0;flex-wrap:wrap}
+.askjur button,.askwin button{font-family:'IBM Plex Mono',monospace;
+  font-size:12px;letter-spacing:.06em;background:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:3px;padding:5px 11px;
+  cursor:pointer}
+.askjur button[aria-pressed="true"],.askwin button[aria-pressed="true"]{
+  color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.cardgrid{display:grid;grid-template-columns:330px 1fr;gap:40px;
+          align-items:center;margin-top:22px}
+.cardhero{font-size:clamp(2.6rem,8vw,4.2rem);line-height:.95;
+          font-weight:900;letter-spacing:-.02em;color:var(--green)}
+.cardsub{color:var(--ink);font-size:15px;margin-top:10px;line-height:1.4}
+.cardfoot{color:var(--muted);font-size:12.5px;margin-top:7px;
+          line-height:1.45}
+.crow{display:grid;grid-template-columns:172px 1fr 100px;gap:12px;
+      align-items:center;margin-bottom:11px}
+.crow .lab{font-size:13px;color:var(--muted);text-align:right;
+           line-height:1.25}
+.crow .lab b{display:block;color:var(--ink);font-weight:700;
+             font-size:13.5px}
+.ctrack{position:relative;height:38px}
+.cbar{height:38px;border-radius:3px}
+.cnow{background:var(--ember)}
+.cwf{background:var(--amber)}
+/* The saving is HATCHED, not a third solid bar, and it is separated
+   from the what-if bar by a sliver of track. #3AAA35 butted against
+   #D98E2B is close to indistinguishable for a protan reader, so the
+   gap and the hatch carry the distinction rather than the hue. */
+.cgap{position:absolute;top:0;height:38px;border-radius:3px;
+      border:1px dashed rgba(169,180,177,.6);
+      background:repeating-linear-gradient(135deg,var(--green) 0 6px,
+                 rgba(58,170,53,.28) 6px 12px)}
+.cval{font-family:'IBM Plex Mono',monospace;font-size:14px}
+.cval small{display:block;font-size:10px;color:var(--muted)}
+.gaptip{font-size:11.5px;color:var(--muted);text-align:right;margin:-4px 0 0}
+/* The two secondary wins, deliberately a third of the hero's size: the
+   money is the argument, and carbon and security are what come with it.
+   At equal weight the card would be three headlines and no point. */
+.cardwins{display:grid;grid-template-columns:1fr 1fr;gap:28px;
+          margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.cwfig{font-family:'IBM Plex Mono',monospace;font-size:25px;
+       line-height:1.05;color:var(--green);font-weight:500}
+.cwlab{color:var(--ink);font-size:13.5px;line-height:1.4;margin-top:5px}
+.cwsub{color:var(--muted);font-size:11.5px;line-height:1.4;margin-top:3px}
+.cnext{display:flex;align-items:center;gap:10px;margin-top:22px;
+       padding-top:14px;border-top:1px solid var(--line);color:var(--muted);
+       font-size:13.5px;background:none;border-left:0;border-right:0;
+       border-bottom:0;width:100%;text-align:left;font-family:inherit;
+       cursor:pointer}
+.cnext b{color:var(--ink);font-weight:700}
+.cnext .arrow{width:22px;height:22px;border-radius:50%;flex:0 0 22px;
+              border:1px solid var(--line);display:flex;
+              align-items:center;justify-content:center;color:var(--green)}
+@media(prefers-reduced-motion:no-preference){
+  .cbar,.cgap{transition:width 1.1s cubic-bezier(.2,.7,.2,1),
+              left 1.1s cubic-bezier(.2,.7,.2,1)}
+}
+@media(max-width:760px){
+  .cardgrid{grid-template-columns:1fr;gap:22px}
+  .cardwins{grid-template-columns:1fr;gap:16px}
+  .crow{grid-template-columns:116px 1fr 82px}
+}
+
+/* ===================================================================
+   THE SEGUE AND THE SHIFT BUTTON, 31 Dec 2026.
+   Every numbered panel ends with one sentence carrying its own finding
+   into the next panel's question, and a button that goes there. The
+   page is eleven thousand pixels tall; a reader who reaches the foot
+   of a panel should be told what it bought them and offered the next
+   step, not left to scroll and guess.
+
+   The sentences are STATIC, unlike the header card's hand-off. They
+   carry the argument rather than a figure - "the ground routes fit and
+   air source does not" is true whatever this week's number is - so
+   they cannot go stale, and there is no second renderer to keep right.
+   A segue that needs a live figure belongs in the panel above it.
+   =================================================================== */
+.segue{max-width:78ch;margin-top:26px;padding-top:16px;
+       border-top:1px solid var(--line);font-size:14.5px;line-height:1.6;
+       color:var(--muted)}
+.segue b{color:var(--ink);font-weight:700}
+.pnext{margin-top:12px;padding-top:0;border-top:0}
+.pnext .lead{font-size:11px;letter-spacing:.1em;color:var(--faint);
+             display:block;margin-bottom:2px}
+/* a jump must not land the heading flush against the top of the window */
+section[id]{scroll-margin-top:22px}
+
+/* -------------------------------------------------------------------
+   THE UPGRADE BANNER IS TEMPORARY. Its end date is in data-until, and
+   tests/test_vol.js FAILS once that date has passed - which is the
+   only version of a temporary banner that cannot rot. The UK sibling
+   carried one from 20 Nov to 23 Nov 2026 and removed it at release,
+   recording the reason: a warning that outlives the condition it warns
+   about teaches readers to ignore the next one.
+   REMOVE IT when the panel-by-panel pass reaches panel 6, or when the
+   date passes, whichever is first. Removing it is deleting the <div>
+   and the block of tests that names it.
+   ------------------------------------------------------------------- */
+.upgrade{border:1px solid var(--amber);border-left-width:3px;
+         border-radius:3px;padding:12px 16px;margin:0 0 22px;
+         background:rgba(217,142,43,.07)}
+.upgrade .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;
+              letter-spacing:.1em;color:var(--amber);display:block;
+              margin-bottom:4px}
+.upgrade p{font-size:13.5px;line-height:1.6;color:var(--muted);
+           max-width:92ch}
+.upgrade b{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -507,34 +647,190 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
 </div>
 <header>
   <div class="wrap">
-    <h1 class="headline lede">A live estimate of the energy behind the
-      island of Ireland's building heat and cooling, by source — and how
-      much can be saved when geothermal is adopted.</h1>
-    <p class="strap">Live from grid and gas data where it can be
-      measured; official annual figures shaped by the weather where it
-      cannot. Estimates, not measurements.<span class="dag">†</span>
+    <!-- TEMPORARY. data-until is the date this comes down, and the
+         front-end suite fails once that date has passed - see the CSS
+         note above. Delete this div and the block in tests/test_vol.js
+         that names it; nothing else depends on either. -->
+    <div class="upgrade" id="upgradeBanner" data-until="2027-02-15">
+      <span class="tag">MAJOR UPGRADE IN PROGRESS</span>
+      <p>Irish Heat Split is being rebuilt panel by panel, carrying over
+        the presentation changes made to the UK sibling after its 2026
+        peer review. The front page has already changed: six figures of
+        equal weight have been replaced by one question and its answer.
+        <b>Figures may move between panels, and two panels may disagree
+        for a few days</b> while each is brought onto the new basis.
+        Nothing in the underlying estimates has changed in this pass
+        &mdash; what changes is which number leads, and how much of its
+        uncertainty is shown. Challenge anything that looks wrong at
+        <a href="mailto:contact@causewaygt.com">contact@causewaygt.com</a>.</p>
+    </div>
+
+    <!-- STANDFIRST ABOVE THE QUESTION. What the site IS, then the basis
+         the headline is computed on, then the question. The caveat is
+         read BEFORE the number rather than after it, because it
+         qualifies the number. Both lines are deliberately small: they
+         are the frame, not the headline.
+
+         The old h1 stood here and did two jobs in one sentence - it
+         described the site and asserted its conclusion. The UK split
+         those on 22 Nov 2026 and the split is the better of the two. -->
+    <p class="strap"><b>Irish Heat Split</b> &mdash; a live tracker of how
+      the island of Ireland heats and cools itself, and what would change
+      if geothermal adoption were accelerated. Every week is priced at its
+      own week&rsquo;s tariff and carbon, so this is a comparison rather
+      than a forecast. Estimates, not measurements.<span class="dag">†</span>
       <a href="#heroMethod" onclick="var d=document.getElementById('heroMethod');if(d)d.open=true;">Methodology</a>.</p>
+
+    <!-- JURISDICTION ABOVE THE QUESTION, WINDOW BELOW IT. The
+         jurisdiction changes the SUBJECT of the sentence and the
+         currency, so it is read before the sentence; the window changes
+         the SPAN of the answer, so it is read before the number. Choose
+         where, read the question, choose when, read the answer.
+
+         Both sets drive panel 1's own SCOPE and WIN - there is one state
+         on this page, not two, so the card and the panel below it cannot
+         disagree about which jurisdiction or which window is showing. -->
+    <div class="askjur" id="askjur">
+      <span>WHERE</span>
+      <button data-askjur="all" aria-pressed="true">ALL ISLAND</button>
+      <button data-askjur="ni">NORTHERN IRELAND</button>
+      <button data-askjur="roi">REPUBLIC OF IRELAND</button>
+    </div>
+
+    <h1 class="ask">How much would <span id="ask_subject">the island</span>
+      have saved if a fifth of its heating and cooling were served by
+      <em>geothermal</em>?</h1>
+
+    <div class="askwin" id="askwin">
+      <button data-askwin="2">1W</button>
+      <button data-askwin="5">4W</button>
+      <button data-askwin="13">12W</button>
+      <button data-askwin="53" aria-pressed="true">12M</button>
+      <button data-askwin="105">24M</button>
+    </div>
+
+    <div class="cardgrid">
+      <div>
+        <div class="cardhero" id="ask_hero">&mdash;</div>
+        <div class="cardsub" id="ask_sub"></div>
+        <div class="cardfoot" id="ask_foot"></div>
+      </div>
+      <div>
+        <div class="crow">
+          <div class="lab"><b id="ask_lab_now">What the island paid</b>gas,
+            oil, peat, electricity and heat networks</div>
+          <div class="ctrack">
+            <div class="cbar cnow" id="ask_bar_now" style="width:0%"></div>
+          </div>
+          <div class="cval" id="ask_val_now">&mdash;</div>
+        </div>
+        <div class="crow">
+          <div class="lab"><b>With a geothermal fifth</b>same heat, same
+            cooling, same weeks</div>
+          <div class="ctrack">
+            <div class="cbar cwf" id="ask_bar_wf" style="width:0%"></div>
+            <div class="cgap" id="ask_gap" style="left:100%;width:0%"></div>
+          </div>
+          <div class="cval" id="ask_val_wf">&mdash;</div>
+        </div>
+        <p class="gaptip" id="ask_tip"></p>
+      </div>
+    </div>
+
+    <!-- Carbon and indigenous share, side by side, written by askCard()
+         so they follow the same window and jurisdiction as the headline.
+         No charts - the panels below carry those. -->
+    <div class="cardwins">
+      <div>
+        <div class="cwfig" id="ask_co2">&mdash;</div>
+        <div class="cwlab" id="ask_co2_lab"></div>
+        <div class="cwsub" id="ask_co2_sub"></div>
+      </div>
+      <div>
+        <div class="cwfig" id="ask_indig">&mdash;</div>
+        <div class="cwlab" id="ask_indig_lab"></div>
+        <div class="cwsub" id="ask_indig_sub"></div>
+      </div>
+    </div>
+
+    <details class="fold" id="fold_ask">
+      <summary>WHAT THIS IS &mdash; <b>the comparison, what a fifth would
+        take, and which &ldquo;20%&rdquo; is which</b></summary>
+      <div class="foldbody">
+      <p><b>What this is.</b> The island buys energy every week to heat and
+        cool its buildings. This page re-prices that same delivered warmth
+        and coolth as though a fifth of it came from geothermal networks
+        instead, at each week&rsquo;s own tariffs and carbon intensity.
+        Nobody is colder in the comparison: the heat delivered is held
+        constant and only its source changes. The headline is the
+        difference.</p>
+      <p><b>Running cost, not the whole cost.</b> The saving above is energy
+        never bought &mdash; what the meters would have read. It carries no
+        capital: no boreholes, no heat pumps, no network in the street, no
+        connection charges. Those are real and they are not hidden, just
+        counted elsewhere. What each route costs to <em>run</em> is
+        <a href="#cost">panel 2</a>; the <em>investment</em> case is
+        <a href="#vfm">panel 6</a>.</p>
+      <!-- THE TWO "20%"s ARE NOT THE SAME 20%, and conflating them is the
+           easiest mistake this site invites. Worse here than in Britain:
+           the appraisal scenario is not only a different denominator, it
+           exists for one jurisdiction and is LENT to the other. -->
+      <p><b>Which &ldquo;20%&rdquo; is which.</b> The fifth above is a fifth
+        of <em>delivered buildings heat and cooling</em> &mdash; the heat
+        received in the building, not the fuel bought to make it. The
+        appraisal in <a href="#vfm">panel 6</a> is a <b>different
+        scenario</b>: it prices a ten-year network build extrapolated from
+        the Republic&rsquo;s own 2.7 TWh district-heating commitment for
+        2030. Northern Ireland has no such commitment, so that scenario is
+        <b>lent</b> to it at the same proportion of its heat rather than
+        taken from a target of its own. Two numbers, both called twenty per
+        cent, measuring different things &mdash; and in the North the second
+        one is ours, not a government&rsquo;s.</p>
+      <p><b>One currency per view.</b> All-island and the Republic are in
+        euro; Northern Ireland is in sterling at the week&rsquo;s own ECB
+        rate. The two are never added together on this card.</p>
+      </div>
+    </details>
+
+    <button class="cnext" id="ask_next">
+      <span class="arrow">&darr;</span>
+      <span id="ask_next_text">See what each route costs &mdash; in cent per
+        kWh, at the meter.</span>
+    </button>
   </div>
 </header>
 
 <main class="wrap">
 
-<!-- THE FRONTISPIECE. Six figures that state the case before the
-     panels argue it. Every number is restated from a panel below and
-     none is computed here - see derive_frontispiece(). -->
-<section id="front" aria-labelledby="front-h">
-  <h2 id="front-h">The case for geothermal in six figures</h2>
-  <p class="note" style="margin-top:0">Every number here is computed
-    from the panels below and restates one of them. Daggers mark
-    figures resting on Causeway judgement rather than a published
-    source.</p>
-  <div class="costctl costjur" id="frontCtl">
-    <span>WHERE</span>
-    <button data-frontjur="roi" aria-pressed="true">REPUBLIC OF IRELAND</button>
-    <button data-frontjur="ni">NORTHERN IRELAND</button>
-  </div>
-  <div id="frontGrid"></div>
-</section>
+<!-- THE SIX-FIGURE FRONTISPIECE WAS HERE, removed 31 Dec 2026 and
+     replaced by the top card in the header. The UK sibling removed its
+     own on 21 Nov 2026 and recorded why: six numbers of equal visual
+     weight is a list, not a case - nothing is foregrounded, so a reader
+     picks their own headline or none (David, review item 12). The same
+     was true here, and worse in one respect: of the six figures, four
+     were point estimates resting on a point SPF or a point BCR, and
+     figure 06 stated a single benefit-cost ratio that panel 6
+     contradicts the moment anyone moves one of its levers.
+
+     ITS BUILDER IS LEFT IN PLACE AND IS ALREADY GUARDED - frontispiece()
+     opens with `const box = el("frontGrid"); if(!box) return;` so it goes
+     inert rather than throwing, and derive_frontispiece() in build.py is
+     untouched and still emits derived.frontispiece. Deliberate, not an
+     oversight: figure 05 reads panel 5's published default, and figure 04
+     is the only statement anywhere of the tightest-hour fit per
+     jurisdiction. Both are worth keeping recoverable until those claims
+     have a new home. Restoring the panel is putting this markup back.
+
+     ONE DEFECT TRAVELS WITH IT, for whoever does. The ROI figure 04 body
+     ends "there is no separate northern ceiling, because there is one
+     dispatch" - correct in the NI view, meaningless in the Republic's.
+     The sentence is shared across both jurisdictions in
+     derive_frontispiece(); it needs splitting before the panel is live
+     again. -->
+<!-- THE JURISDICTION TOGGLE MOVED TO THE HEADER with the card. It now
+     carries three states rather than two (all island, NI, ROI) and
+     drives panel 1's SCOPE directly - see askCard(). -->
+
 
 <section id="hero" aria-labelledby="hero-h">
   <h2 id="hero-h">1. How <span id="heroWhere">the island of Ireland</span>
@@ -548,10 +844,10 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
   </div>
   <div class="trendctl trendtop" id="trendctl" hidden>
     <span>SHOW</span>
-    <button data-win="2" title="1 week" aria-pressed="true">WEEK</button>
+    <button data-win="2" title="1 week">WEEK</button>
     <button data-win="5" title="4 weeks">4 WEEKS</button>
     <button data-win="13" title="12 weeks">12 WEEKS</button>
-    <button data-win="53" title="12 months">12 MONTHS</button>
+    <button data-win="53" title="12 months" aria-pressed="true">12 MONTHS</button>
     <button data-win="105" title="24 months">24 MONTHS</button>
     <span id="trendspan"></span>
   </div>
@@ -612,6 +908,12 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
       </thead><tbody id="feedTable"></tbody></table>
     </div>
   </details>
+
+  <p class="segue">That is what the island bought and what it cost, by fuel. The next question is what a unit of delivered heat costs by <b>route</b> &mdash; and whether the routes nobody is buying are cheaper than the ones almost everybody is.</p>
+  <button class="cnext pnext" data-next="cost">
+    <span class="arrow">&darr;</span>
+    <span><span class="lead">NEXT</span><b>2. What each route costs, at the meter</b></span>
+  </button>
 </section>
 
 <section id="cost" aria-labelledby="cost-h">
@@ -663,6 +965,12 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
       <div class="foldbody" id="emitMethod"></div>
     </details>
   </div>
+
+  <p class="segue">Geothermal is the cheapest route per delivered kWh here, and the lowest-carbon. The first serious objection to that is not the price &mdash; it is <b>whether the grid could carry the load</b> if the island actually electrified its heat.</p>
+  <button class="cnext pnext" data-next="grid">
+    <span class="arrow">&darr;</span>
+    <span><span class="lead">NEXT</span><b>3. Whether the grid can carry it</b></span>
+  </button>
 </section>
 <section id="grid" aria-labelledby="grid-h">
   <h2 id="grid-h">3. Electricity grid impacts — the 20% what-if,
@@ -737,6 +1045,12 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
       <div class="foldbody" id="gridMethod"></div>
     </details>
   </div>
+
+  <p class="segue">At the tightest hour on record the ground routes fit inside the all-island block and air source does not. Heat is only half of what a borehole serves: <b>cooling is the demand still being built</b>, and one asset meets both.</p>
+  <button class="cnext pnext" data-next="cooling">
+    <span class="arrow">&darr;</span>
+    <span><span class="lead">NEXT</span><b>4. The cooling the island is about to buy</b></span>
+  </button>
 </section>
 
 <section id="cooling" aria-labelledby="cooling-h">
@@ -762,6 +1076,12 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
       <div class="foldbody" id="coolMethod"></div>
     </details>
   </div>
+
+  <p class="segue">The island already rejects more heat than its networks would need, and throws away wind it cannot move. Against a resource that large, the question is <b>how little of it is actually in the ground</b>.</p>
+  <button class="cnext pnext" data-next="geo">
+    <span class="arrow">&darr;</span>
+    <span><span class="lead">NEXT</span><b>5. What is built, and what a fifth would take</b></span>
+  </button>
 </section>
 
 <section id="geo" aria-labelledby="geo-h">
@@ -802,6 +1122,12 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
       <div class="foldbody" id="geoMethod"></div>
     </details>
   </div>
+
+  <p class="segue">No jurisdiction on this island has set a geothermal deployment target. The question a government asks before setting one is <b>whether the subsurface earns its public money</b> &mdash; on its own rulebook, not on ours.</p>
+  <button class="cnext pnext" data-next="vfm">
+    <span class="arrow">&darr;</span>
+    <span><span class="lead">NEXT</span><b>6. Whether it is worth public money</b></span>
+  </button>
 </section>
 
 <section id="vfm" aria-labelledby="vfm-h">
@@ -858,6 +1184,12 @@ footer{padding:30px 0 46px;color:var(--faint);font-size:.82rem}
     jurisdictions. The interest declaration in the fold above
     applies.</p>
   </div>
+
+  <p class="segue">That is the appraisal, under each jurisdiction's own conventions and measured against an air-source network rather than a gas boiler. What sits underneath all six panels is <b>why heat is the thing worth arguing about</b> at all.</p>
+  <button class="cnext pnext" data-next="why">
+    <span class="arrow">&darr;</span>
+    <span><span class="lead">NEXT</span><b>Why heat?</b></span>
+  </button>
 </section>
 
 <section id="footnotes" aria-labelledby="footnotes-h">
@@ -1005,6 +1337,29 @@ const fmt = (x,d=1)=> x==null ? '–' :
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,
   c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+// THE SHIFT BUTTONS, 31 Dec 2026. One delegated listener for the whole
+// chain rather than a handler per panel: the buttons are written into
+// the markup, not by a renderer, so there is no moment at which they
+// all exist to be wired individually, and a panel added later needs
+// only its data-next to work.
+//
+// It does NOT fall back to a hash jump when the target is missing. A
+// button that silently does nothing is better than one that throws and
+// kills every listener registered after it; a missing target is a
+// markup fault and the suite is what catches it, not the reader.
+document.addEventListener('click', function(ev){
+  const t = ev.target && ev.target.closest && ev.target.closest('[data-next]');
+  if(!t) return;
+  const dest = el(t.dataset.next);
+  if(!dest) return;
+  if(dest.scrollIntoView) dest.scrollIntoView({behavior:'smooth', block:'start'});
+  // move the keyboard caret with the eye: a reader who tabbed to the
+  // button would otherwise carry on from where they were, not from
+  // where the page just took them
+  const h = dest.querySelector && dest.querySelector('h2');
+  if(h && h.focus){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+});
 
 function statusBadges(feeds){
   const label = {eirgrid:'Electricity', hdd:'Degree days', ecb_fx:'FX',
@@ -3005,7 +3360,14 @@ function heroCards(h, HIST){
         ' \u00b7 comfort cooling shaped by live overheating record\u2020':'')+
       '</div>';
   }
-  let WIN=2;
+  // DEFAULT WINDOW 12 MONTHS, from 31 Dec 2026. It was the week, which
+  // was the right default while panel 1 led the page: a week is what a
+  // weekly tracker tracks. The header card now leads, and it asks what
+  // would have been SAVED - a question a single week answers at a
+  // fifteenth of the scale and with every week's own weather in it. The
+  // UK sibling opens on 12M for the same reason. Both toggle strips are
+  // re-pressed on every render, so this one value sets both.
+  let WIN=53;
   const SUMN={2:0,5:4,13:12,53:52,105:104};
   // EVERY window with sumN>0 needs an entry here or the card labels
   // read "over the last undefined". 105 was missing from the day the
@@ -3089,9 +3451,145 @@ function heroCards(h, HIST){
   function mScale(m,s){return m>=1000?s+fmt(m/1000,1)+'bn':s+fmt(m,0)+'m';}
   function mOne(e,g,state){return state==='ni'?mScale(g,'\u00a3'):mScale(e,'\u20ac');}
   function ktScale(k){return k>=1000?fmt(k/1000,1)+' Mt':fmt(k,0)+' kt';}
+  // ------------------------- the top card
+  // THE QUESTION, AND ITS ANSWER. Ported from the UK sibling's 9.6x
+  // header card, which replaced its own six-figure frontispiece.
+  //
+  // IT COMPUTES NOTHING OF ITS OWN. Every figure comes from windowed(),
+  // the same summation panel 1 uses, over the same HIST rows - so the
+  // card and the panel can differ in presentation and never in
+  // arithmetic. The payload already carries bill / wf_bill / emissions /
+  // wf_emissions / indigenous / wf_indigenous for all three scopes and
+  // 100 weeks; nothing new is emitted for this card.
+  //
+  // THE WINDOW. SUMN maps the week button to 0 because panel 1 takes a
+  // different branch for a single week. This card has no such branch -
+  // one week is just a one-row window - so it reads SUMN[WIN]||1.
+  const ASKSUBJ = {all:"the island", ni:"Northern Ireland",
+                   roi:"the Republic"};
+  const ASKPAID = {all:"What the island paid", ni:"What the North paid",
+                   roi:"What the Republic paid"};
+  // Degrade, don't guess: a card with no priced weeks says so in words
+  // rather than drawing two bars at zero and a saving of 0%.
+  function askDecline(msg){
+    const h = el("ask_hero"); if(!h) return;
+    h.textContent = "\u2014";
+    const s = el("ask_sub"); if(s) s.textContent = msg;
+    ["ask_foot","ask_tip","ask_co2_lab","ask_co2_sub","ask_indig_lab",
+     "ask_indig_sub"].forEach(k=>{const n=el(k); if(n) n.textContent="";});
+    ["ask_co2","ask_indig"].forEach(k=>{
+      const n=el(k); if(n) n.textContent="\u2014";});
+    ["ask_bar_now","ask_bar_wf","ask_gap"].forEach(k=>{
+      const n=el(k); if(n && n.style) n.style.width="0%";});
+    ["ask_val_now","ask_val_wf"].forEach(k=>{
+      const n=el(k); if(n) n.textContent="\u2014";});
+  }
+  function askCard(state){
+    const hero = el("ask_hero");
+    if(!hero) return;                       // card not on this deploy
+    const sym = state === "ni" ? "\u00a3" : "\u20ac";
+    const subj = ASKSUBJ[state] || ASKSUBJ.all;
+    const sj = el("ask_subject"); if(sj) sj.textContent = subj;
+    const lp = el("ask_lab_now");
+    if(lp) lp.textContent = ASKPAID[state] || ASKPAID.all;
+    // the toggles are two sets of buttons over one state, so BOTH are
+    // re-pressed on every render - not only the one that was clicked
+    const jc = el("askjur");
+    if(jc && jc.querySelectorAll) jc.querySelectorAll("button").forEach(b=>
+      b.setAttribute("aria-pressed",
+                     b.dataset.askjur === state ? "true" : "false"));
+    const wc = el("askwin");
+    if(wc && wc.querySelectorAll) wc.querySelectorAll("button").forEach(b=>
+      b.setAttribute("aria-pressed",
+                     +b.dataset.askwin === WIN ? "true" : "false"));
+
+    const wv = windowed(SUMN[WIN] || 1, state);
+    const paid = wv && (state === "ni" ? wv.bill_g : wv.bill_e);
+    const wf   = wv && (state === "ni" ? wv.wf_bill_g : wv.wf_bill_e);
+    if(!wv || !paid || wf == null){
+      askDecline("The comparison for this window arrives with a coming "
+                 + "build.");
+      return;
+    }
+    const save = paid - wf, pct = 100 * save / paid;
+    const span = WSPAN[WIN] || "";
+    const wname = WNAME[WIN] || "in the last week";
+
+    hero.textContent = mScale(save, sym);
+    const sub = el("ask_sub");
+    if(sub) sub.innerHTML = "not spent on heating and cooling <b>"
+      + esc(wname) + "</b>";
+    const foot = el("ask_foot");
+    if(foot) foot.innerHTML = fmt(pct, 1) + "% of " + esc(subj)
+      + "\u2019s bill \u2013 on the same delivered heat, in the weather "
+      + "that actually happened<span class=\"dag\">\u2020</span>";
+
+    // COMMON SCALE. Both bars are drawn against the SAME denominator -
+    // what was actually paid - so the shorter bar is shorter because
+    // less was spent, not because it was scaled to its own maximum.
+    // rounded to 2dp: a width of 90.50993431631738% is the same bar as
+    // 90.51% and fourteen digits of float noise in the markup
+    const wfPct = Math.round(100 * wf / paid * 100) / 100;
+    const bn = el("ask_bar_now"); if(bn && bn.style) bn.style.width = "100%";
+    const bw = el("ask_bar_wf");  if(bw && bw.style) bw.style.width = wfPct + "%";
+    const gp = el("ask_gap");
+    if(gp && gp.style){
+      // a sliver of track between the two, so the hatch reads as a
+      // separate quantity rather than a texture change on one bar
+      gp.style.left  = (wfPct + 1) + "%";
+      gp.style.width = Math.max(0, Math.round((100 - wfPct - 1) * 100) / 100) + "%";
+    }
+    const vn = el("ask_val_now");
+    if(vn) vn.textContent = mScale(paid, sym);
+    const vw = el("ask_val_wf");
+    if(vw) vw.textContent = mScale(wf, sym);
+    const tip = el("ask_tip");
+    if(tip) tip.textContent = "the hatched gap is the " + mScale(save, sym)
+      + " \u2013 energy that is never bought";
+
+    // ---- the two secondary wins -------------------------------------
+    const ktSave = wv.kt - wv.wf_kt;
+    const c1 = el("ask_co2");
+    if(c1) c1.textContent = ktScale(ktSave);
+    const c2 = el("ask_co2_lab");
+    if(c2) c2.innerHTML = "of CO<sub>2</sub>e never emitted";
+    const c3 = el("ask_co2_sub");
+    if(c3) c3.textContent = wv.kt > 0
+      ? fmt(100 * ktSave / wv.kt, 0) + "% of heating and cooling emissions "
+        + "over the same " + span
+      : "";
+    // INDIGENOUS SHARE IS THE NORTH'S STRONGEST FIGURE on this card, and
+    // from the lowest base - its gas is imported through Moffat and its
+    // oil entirely. Shown as a delta with both ends, because the gain is
+    // the argument and the base is the context for it.
+    const dIndig = wv.wf_indig - wv.indig;
+    const i1 = el("ask_indig");
+    if(i1) i1.textContent = (dIndig >= 0 ? "+" : "\u2212")
+      + fmt(Math.abs(dIndig), 1) + " pts";
+    const i2 = el("ask_indig_lab");
+    if(i2) i2.textContent = "more of the energy from sources on this island";
+    const i3 = el("ask_indig_sub");
+    if(i3) i3.textContent = fmt(wv.indig, 0) + "% \u2192 "
+      + fmt(wv.wf_indig, 0) + "% \u2013 ground heat is produced where it "
+      + "is used";
+
+    const nx = el("ask_next_text");
+    if(nx) nx.innerHTML = "The headline saving of <b>" + mScale(save, sym)
+      + "</b> is the gap between what " + esc(subj) + " pays for heat today "
+      + "and what geothermal would cost to run. <b>See what each route "
+      + "costs</b> \u2013 in " + (state === "ni" ? "pence" : "cent")
+      + " per kWh, at the meter.";
+  }
+
   function render(state){
     HEROSTATE = state;
     setWording();
+    // THE CARD IS DRAWN FIRST, deliberately. It is the first thing on
+    // the page and the only thing some readers will look at; if
+    // anything below it throws, the question above still has its
+    // answer. askCard() guards every node it touches, so a deploy
+    // without the header card is inert here rather than fatal.
+    askCard(state);
     ['heroAll','heroNIbtn','heroROIbtn'].forEach(id=>el(id).classList.remove('active'));
     el(state==='ni'?'heroNIbtn':state==='roi'?'heroROIbtn':'heroAll')
       .classList.add('active');
@@ -3280,6 +3778,38 @@ function heroCards(h, HIST){
   let SCOPE='all';
   const wire=(id,s)=>{ if(el(id)) el(id).onclick=()=>{SCOPE=s;render(s);}; };
   wire('heroAll','all'); wire('heroNIbtn','ni'); wire('heroROIbtn','roi');
+  // THE HEADER CARD'S TWO TOGGLES DRIVE THE SAME STATE as panel 1's.
+  // Two control sets over one SCOPE and one WIN, not two states: every
+  // render re-presses both sets (see askCard), so clicking either one
+  // moves the other. Panel 1 keeps its own controls because it is still
+  // a panel in its own right - the UK deleted its equivalent into an
+  // appendix, which is a larger change than this one and belongs in its
+  // own pass.
+  const ajc = el('askjur');
+  if(ajc && ajc.querySelectorAll) ajc.querySelectorAll('button')
+    .forEach(b=>b.addEventListener('click',()=>{
+      SCOPE = b.dataset.askjur; render(SCOPE);
+    }));
+  const awc = el('askwin');
+  if(awc && awc.querySelectorAll) awc.querySelectorAll('button')
+    .forEach(b=>b.addEventListener('click',()=>{
+      WIN = +b.dataset.askwin;
+      // panel 1's own window strip is the other half of this state
+      const tc = el('trendctl');
+      if(tc && tc.querySelectorAll) tc.querySelectorAll('button')
+        .forEach(x=>x.setAttribute('aria-pressed',
+                                   +x.dataset.win === WIN ? 'true':'false'));
+      render(SCOPE);
+    }));
+  // guarded on the METHOD, not just the node, for the same reason the
+  // two toggle blocks above are: a renderer that can only run against a
+  // real browser cannot be covered by the fixture suite, and this card
+  // is the first thing on the page.
+  const anx = el('ask_next');
+  if(anx && anx.addEventListener) anx.addEventListener('click',()=>{
+    const t = el('cost');
+    if(t && t.scrollIntoView) t.scrollIntoView({behavior:'smooth'});
+  });
   const ctl=el('trendctl');
   if(ctl && HIST.length>=2){
     ctl.hidden=false;
@@ -4702,7 +5232,7 @@ fetch('data.json').then(r=>{
   frontispiece(FRONTD);
   whyHeat(D);
   feedTable(D.feeds||{});
-  el('buildStamp').textContent='Site 6.6.4 \u00b7 pipeline '+
+  el('buildStamp').textContent='Site 6.8.0 \u00b7 pipeline '+
     (D.pipeline_version||'?')+' \u00b7 built '+(D.built_utc||'?')+
     ' \u00b7 daily at 04:17 UTC';
 }).catch(e=>{
