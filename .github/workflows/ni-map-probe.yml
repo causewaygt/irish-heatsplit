@@ -1,0 +1,28 @@
+name: ni-map-probe
+
+# Manual only. Read-only token: this job cannot change the repo or the site.
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Trade date YYYY-MM-DD (blank = latest)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python3 tests/test_ni_map_probe.py
+      - name: Probe
+        env:
+          DATE: ${{ inputs.date }}
+        run: python3 scripts/ni_map_probe.py ${DATE:+--date "$DATE"}
