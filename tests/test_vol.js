@@ -562,12 +562,32 @@ ok(/next daily build/.test(DOM.emitBars.textContent),
 
 // ---- page order and the Panel 3 stub -------------------------------
 const order = [...html.matchAll(/<section id="([a-z]+)"/g)].map(m=>m[1]);
-// THE FRONTISPIECE LEADS. Six figures before the panels argue them;
-// the numbered panels keep their order behind it, so this is pinned
-// RELATIVE to the hero rather than by absolute index - adding a
-// section above should not silently renumber the argument.
-ok(order[0] === "front",
-   "the frontispiece is the first section on the page");
+// THE FRONTISPIECE NO LONGER LEADS - IT IS GONE, 31 Dec 2026.
+//
+// INVERTED, deliberately, like the archfig and panel-6-label
+// assertions before it: the frontispiece's presence was a DECISION,
+// and removing it has to edit this test rather than happen by
+// accident. Six figures of equal visual weight is a list, not a case;
+// the header card now asks one question and answers it, and the
+// numbered panels keep their order behind it.
+//
+// The order is still pinned RELATIVE to the hero below, so adding a
+// section above cannot silently renumber the argument.
+ok(order.indexOf("front") === -1,
+   "the six-figure frontispiece section is gone from the page");
+ok(order[0] === "hero",
+   "and panel 1 is now the first section, behind the header card");
+// THE BUILDER SURVIVES THE MARKUP. frontispiece() and
+// derive_frontispiece() are deliberately left in place and inert:
+// figure 05 reads panel 5's published default and figure 04 is the
+// only per-jurisdiction statement of the tightest-hour fit anywhere.
+// Both are worth keeping recoverable. If a future change deletes the
+// renderer, this says so rather than leaving the payload field
+// orphaned.
+ok(/function frontispiece\(/.test(html),
+   "its renderer is kept, so the panel can be restored");
+ok(/const box = el\("frontGrid"\);\s*\n\s*if\(!box\) return;/.test(html),
+   "and is guarded on the missing node, so it goes inert not fatal");
 ok(order.indexOf("grid") === order.indexOf("hero") + 2,
    "Panel 3 still sits two behind the hero");
 ok(order.indexOf("oil") > order.indexOf("footnotes"),
@@ -1906,6 +1926,306 @@ frontispiece({"jur": {"roi": {"currency": "EUR", "figures": [{"n": 1, "v": "\u20
   frontispiece(null);
   ok(/coming build/.test(DOM.frontGrid.textContent),
      "and it declines cleanly without a payload");
+}
+
+// ---- THE TOP CARD: one question, one answer -------------------------
+// Added 31 Dec 2026 with the card that replaced the frontispiece.
+//
+// WHY THIS NEEDS ITS OWN DOM. The card is wired, not just written: two
+// toggle strips drive one state, and the bug that matters is not a
+// missing label but a strip that stops agreeing with the other, or a
+// currency that does not follow the jurisdiction. The harness's shared
+// el() returns a bare object with no dataset, no querySelectorAll and
+// no addEventListener, so the wiring cannot run against it. This block
+// swaps in a document whose buttons are real enough to click, the same
+// way the widget-mount block does, and restores it afterwards.
+//
+// THE PAYLOAD IS SYNTHETIC AND ROUND. Two weeks at 100/75 euro, 80/60
+// sterling, 40/30 kt and 20%/50% indigenous, so every figure on the
+// card is arithmetic the reader of this test can check in their head:
+// 200 paid, 150 with geothermal, 50 saved, a quarter of the bill. A
+// test pinned to docs/data.json would restate whatever the pipeline
+// emitted this morning and would fail every day for no reason.
+{
+  const savedDoc = global.document, savedWin = global.window;
+  const D2 = {};
+  const mkBtn = (a, v) => ({ dataset: {[a]: v}, _c: [], style: {},
+    classList: {add(){}, remove(){}}, innerHTML: "", textContent: "",
+    addEventListener(e, f){ if(e === "click") this._c.push(f); },
+    setAttribute(k, x){ this["_" + k] = x; },
+    getAttribute(k){ return this["_" + k]; },
+    click(){ this._c.forEach(f => f()); } });
+  const JUR = ["all", "ni", "roi"].map(j => mkBtn("askjur", j));
+  const WINB = [2, 5, 13, 53, 105].map(w => mkBtn("askwin", String(w)));
+  const TREND = [2, 5, 13, 53, 105].map(w => mkBtn("win", String(w)));
+  const strip = b => ({ querySelectorAll: () => b, hidden: false, style: {},
+    innerHTML: "", textContent: "", dataset: {}, addEventListener(){},
+    setAttribute(){}, classList: {add(){}, remove(){}} });
+  function el2(id){
+    if(id === "askjur")   return D2[id] || (D2[id] = strip(JUR));
+    if(id === "askwin")   return D2[id] || (D2[id] = strip(WINB));
+    if(id === "trendctl") return D2[id] || (D2[id] = strip(TREND));
+    if(!D2[id]) D2[id] = { innerHTML: "", textContent: "", style: {},
+      dataset: {}, classList: {add(){}, remove(){}}, setAttribute(){},
+      getAttribute(){ return null; }, querySelectorAll: () => [],
+      addEventListener(){}, scrollIntoView(){}, hidden: false, open: false };
+    return D2[id];
+  }
+  const sn = () => ({ addEventListener(){}, setAttribute(){},
+    removeAttribute(){}, classList: {add(){}, remove(){}},
+    querySelectorAll: () => [], appendChild(){}, dataset: {}, style: {},
+    innerHTML: "", textContent: "", open: false, hidden: false });
+  global.document = { querySelectorAll: () => [], querySelector: () => null,
+    getElementById: el2, addEventListener(){}, createElement: sn,
+    body: sn(), documentElement: sn() };
+  global.window = { addEventListener(){}, matchMedia: () => ({matches: false}),
+    location: {hash: ""}, devicePixelRatio: 1 };
+  const T = id => (D2[id] ? String(D2[id].textContent || D2[id].innerHTML) : "");
+
+  try {
+    const wk = day => {
+      const one = (b, wb, g, wg, kt, wkt, i, wi) => ({
+        purchased_gwh: 1000, heat_gwh: 900, cold_gwh: 100,
+        wf_purchased_gwh: 900,
+        bill_eur_m: b, wf_bill_eur_m: wb,
+        bill_gbp_m: g, wf_bill_gbp_m: wg,
+        emissions_kt: kt, wf_emissions_kt: wkt,
+        indigenous_pct: i, wf_indigenous_pct: wi });
+      const r = one(100, 75, 80, 60, 40, 30, 20, 50);
+      r.day = day; r.week_ending = day;
+      r.ni  = one(40, 30, 32, 24, 16, 12, 10, 40);
+      r.roi = one(60, 45, 48, 36, 24, 18, 26, 56);
+      return r;
+    };
+    const HIST2 = [wk("2026-12-20"), wk("2026-12-27")];
+    const h2 = { week_ending: "2026-12-27", basis: "synthetic", hdd_week: 50,
+      combined: {}, cooling: {}, peak_week: null,
+      ni: {combined: {}, cooling: {}}, roi: {combined: {}, cooling: {}} };
+    heroCards(h2, HIST2);
+
+    // ---- the headline, at the default (all island, 12 months) -------
+    ok(T("ask_subject") === "the island",
+       "the card names the island as the subject by default");
+    ok(T("ask_hero") === "\u20ac50m",
+       "the headline is the saving - 200 paid less 150 with a "
+       + "geothermal fifth");
+    ok(/^25% of the island/.test(T("ask_foot")),
+       "with that saving as a share of the bill, not of anything else");
+    ok(/in the last 12 months/.test(T("ask_sub")),
+       "and the window it was computed over");
+    ok(!/NaN|undefined/.test(T("ask_hero") + T("ask_sub") + T("ask_foot")),
+       "no NaN or undefined on the headline");
+
+    // ---- COMMON SCALE. The whole point of the pair: the shorter bar
+    // is shorter because less was spent, not because it was scaled to
+    // its own maximum. If a future edit scales each bar to itself the
+    // two come out the same length and the saving disappears.
+    ok(D2.ask_bar_now.style.width === "100%",
+       "the paid bar fills the track - it is the denominator");
+    ok(D2.ask_bar_wf.style.width === "75%",
+       "and the geothermal bar is drawn against the SAME scale, not "
+       + "its own");
+    ok(D2.ask_gap.style.left === "76%" && D2.ask_gap.style.width === "24%",
+       "the hatched saving starts a sliver past the geothermal bar and "
+       + "runs to the end of the paid one");
+    ok(T("ask_val_now") === "\u20ac200m" && T("ask_val_wf") === "\u20ac150m",
+       "both bars carry their own figure");
+    ok(/\u20ac50m/.test(T("ask_tip")) && /never bought/.test(T("ask_tip")),
+       "and the caption says what the hatch is");
+
+    // ---- the two secondary wins -------------------------------------
+    ok(T("ask_co2") === "20 kt",
+       "carbon: 80 kt over the two weeks against 60, so 20 never emitted");
+    ok(/^25% of heating and cooling emissions/.test(T("ask_co2_sub")),
+       "stated as a share of the same weeks' emissions");
+    ok(T("ask_indig") === "+30 pts",
+       "indigenous share is a DELTA - 20% to 50% is thirty points");
+    ok(/20% \u2192 50%/.test(T("ask_indig_sub")),
+       "with both ends given, because the base is the context for the gain");
+
+    // ---- THE JURISDICTION MOVES THE SUBJECT AND THE CURRENCY --------
+    // Not just the numbers. A sterling figure under "the island", or a
+    // euro one under Northern Ireland, is the fault this card invites
+    // and the one a reader would never catch.
+    JUR[1].click();
+    ok(T("ask_subject") === "Northern Ireland",
+       "clicking NI rewrites the subject of the question");
+    ok(T("ask_hero") === "\u00a316m" && T("ask_val_now") === "\u00a364m",
+       "and the North is priced in sterling, not euro");
+    ok(/in pence per kWh/.test(T("ask_next_text")),
+       "with the hand-off in pence, not cent");
+    JUR[2].click();
+    ok(T("ask_subject") === "the Republic"
+       && T("ask_hero") === "\u20ac30m",
+       "and the Republic in euro, on its own figures");
+    ok(/in cent per kWh/.test(T("ask_next_text")),
+       "with the hand-off back in cent");
+
+    // ---- ONE STATE, TWO STRIPS --------------------------------------
+    // The card's window buttons and panel 1's are two control sets over
+    // one WIN. Testing that a label exists proves nothing about whether
+    // clicking one moves the other - which is the only way they can go
+    // wrong.
+    JUR[0].click(); WINB[2].click();
+    const pressed = s => s.filter(b => b.getAttribute("aria-pressed") === "true")
+                          .map(b => b.dataset.askwin || b.dataset.win);
+    ok(pressed(WINB).join() === "13",
+       "the card's own window strip presses the window that was clicked");
+    ok(pressed(TREND).join() === "13",
+       "and panel 1's strip follows it - one state, not two");
+    ok(JUR.filter(b => b.getAttribute("aria-pressed") === "true")
+         .map(b => b.dataset.askjur).join() === "all",
+       "with exactly one jurisdiction pressed at a time");
+
+    // ---- degrade, don't guess ---------------------------------------
+    // A card with no priced weeks must decline in words. Drawing two
+    // bars at zero and "0% of the bill" is the frontispiece's old
+    // failure mode in a new place.
+    heroCards(h2, []);
+    ok(T("ask_hero") === "\u2014",
+       "an empty history leaves the headline as a dash");
+    ok(/coming build/.test(T("ask_sub")),
+       "and says so in words rather than drawing an empty comparison");
+    ok(D2.ask_bar_now.style.width === "0%"
+       && D2.ask_bar_wf.style.width === "0%",
+       "with both bars cleared, not left at the last window's widths");
+  } finally {
+    global.document = savedDoc; global.window = savedWin;
+  }
+}
+
+// ---- and the card's markup is actually on the page ------------------
+// The block above proves the renderer. These prove it has somewhere to
+// render TO - the pairing that the el() audit further down enforces in
+// general, stated here for the card specifically because it is the
+// first thing on the page and a silent absence would be invisible.
+{
+  ok(/id="ask_hero"/.test(html) && /id="ask_bar_now"/.test(html)
+     && /id="ask_gap"/.test(html) && /id="ask_co2"/.test(html)
+     && /id="ask_indig"/.test(html),
+     "the header card's containers are in the markup");
+  const aj = [...html.matchAll(/data-askjur="([a-z]+)"/g)].map(m => m[1]);
+  ok(aj.length === 3 && aj[0] === "all",
+     "three jurisdictions on the card, defaulting to all-island");
+  // THE CARD'S WINDOW BUTTONS MUST NOT BE data-win. SUMN is pinned
+  // against the count of data-win buttons further up; five more of them
+  // in the header would break that check for a reason nobody would find
+  // quickly.
+  const aw = [...html.matchAll(/data-askwin="(\d+)"/g)].map(m => +m[1]);
+  ok(aw.length === 5, "five windows on the card");
+  aw.forEach(w => ok(maps.SUMN[w] !== undefined,
+    "card window " + w + " is a window panel 1 also knows"));
+  ok(/data-askwin="53"[^>]*aria-pressed="true"/.test(html)
+     && /data-win="53"[^>]*aria-pressed="true"/.test(html),
+     "both strips ship pressed on the same window, 12 months");
+  ok(/<h1 class="ask">/.test(html)
+     && /How much would <span id="ask_subject">/.test(html),
+     "the page leads with the question, not with a description of itself");
+  ok(/WHAT THIS IS/.test(html) && /which &ldquo;20%&rdquo; is which/.test(html),
+     "with the denominators fold under it");
+  // THE TWO FIFTHS ARE NOT THE SAME FIFTH, and in Ireland the appraisal
+  // one is lent to the North rather than taken from a target of its own.
+  // Saying so is the whole reason the fold exists.
+  ok(/2\.7 TWh district-heating commitment/.test(html),
+     "the fold names the commitment the appraisal scenario rests on");
+  ok(/<b>lent<\/b> to it/.test(html),
+     "and that Northern Ireland has no such commitment of its own");
+}
+
+// ---- THE SEGUE CHAIN ------------------------------------------------
+// Every numbered panel ends with one sentence carrying its finding into
+// the next panel's question, and a button that goes there. The page is
+// eleven thousand pixels tall; a reader at the foot of a panel is told
+// what it bought them and offered the next step.
+//
+// WHAT CAN ACTUALLY GO WRONG HERE, and what these therefore check: a
+// button pointing at a section that no longer exists (silently dead -
+// the handler returns rather than throwing, deliberately), a panel
+// pointing at itself after a copy-paste, a gap in the chain where a
+// panel was reordered, and a segue added without its button or the
+// reverse. Asserting that the word "NEXT" appears somewhere would catch
+// none of them.
+{
+  const sections = [...html.matchAll(/<section id="([a-z]+)"/g)].map(m => m[1]);
+  const seen = new Set(sections);
+  // the chain as the markup actually states it, panel by panel
+  const links = [];
+  for (const sid of sections) {
+    const open = html.indexOf('<section id="' + sid + '"');
+    const body = html.slice(open, html.indexOf("</section>", open));
+    const m = body.match(/data-next="([a-z]+)"/);
+    if (m) links.push([sid, m[1], body]);
+  }
+  ok(links.length === 6,
+     "six panels carry a shift button to the next one");
+  ok(links.map(l => l[0]).join() === "hero,cost,grid,cooling,geo,vfm",
+     "and they are the six numbered panels, in order");
+  ok(links.map(l => l[1]).join() === "cost,grid,cooling,geo,vfm,why",
+     "each pointing at the one after it, ending at Why heat?");
+  links.forEach(([from, to, body]) => {
+    ok(seen.has(to),
+       from + "'s button points at a section that exists (" + to + ")");
+    ok(to !== from, from + " does not point at itself");
+    ok(/<p class="segue">/.test(body),
+       from + " carries a segue line as well as a button");
+    // the segue must say something: a bare "Next" is not a segue, and
+    // the whole point is that it carries the argument forward
+    const seg = body.match(/<p class="segue">([\s\S]*?)<\/p>/)[1]
+      .replace(/<[^>]+>/g, "");
+    ok(seg.length > 120,
+       from + "'s segue is a sentence about the finding, not a label");
+    ok(/<b>/.test(body.match(/<p class="segue">[\s\S]*?<\/p>/)[0]),
+       from + "'s segue marks what the next panel actually answers");
+  });
+  // the chain must be CONTIGUOUS: every link's target is the next
+  // link's source, so a reordering that orphans a panel is caught
+  for (let i = 0; i < links.length - 1; i++) {
+    ok(links[i][1] === links[i + 1][0],
+       links[i][0] + " hands off to " + links[i + 1][0]
+       + ", with no panel skipped");
+  }
+  ok(/document\.addEventListener\('click'/.test(html)
+     && /closest\('\[data-next\]'\)/.test(html),
+     "one delegated handler serves the whole chain");
+  ok(/scroll-margin-top/.test(html),
+     "and a jump lands below the heading, not flush against the top");
+}
+
+// ---- THE UPGRADE BANNER IS TEMPORARY, AND PROVES IT -----------------
+// The UK sibling carried one for three days and recorded why it went:
+// a warning that outlives the condition it warns about teaches readers
+// to ignore the next one. A comment saying "remove this later" is not
+// a mechanism. This is: the banner names the date it comes down, and
+// this check FAILS once that date has passed, so the suite itself is
+// what takes it down.
+//
+// TO REMOVE THE BANNER: delete the div from docs/index.html and delete
+// this block. Both, or the first check here fails.
+{
+  const m = html.match(/<div class="upgrade" id="upgradeBanner" data-until="(\d{4}-\d{2}-\d{2})"/);
+  ok(!!m, "the upgrade banner carries the date it comes down");
+  if (m) {
+    const until = new Date(m[1] + "T23:59:59Z");
+    ok(!isNaN(+until), "and that date parses");
+    ok(Date.now() <= +until,
+       "THE UPGRADE BANNER IS PAST ITS DATE (" + m[1] + ") - remove the "
+       + "div from docs/index.html and this block from this file, or "
+       + "move the date if the upgrade really is still in progress");
+    ok(/MAJOR UPGRADE IN PROGRESS/.test(html),
+       "the banner says what it is");
+    // IT MUST SAY WHAT IS AND IS NOT CHANGING. A banner that only says
+    // "things are moving" invites a reader to distrust the figures
+    // rather than the presentation, which is the opposite of true here.
+    ok(/Figures may move between panels/.test(html),
+       "and what a reader should expect to see go wrong");
+    ok(/Nothing in the underlying estimates has changed/.test(html),
+       "while distinguishing presentation from estimate, which is what "
+       + "this pass actually changes");
+    ok(/contact@causewaygt\.com/.test(html.slice(
+         html.indexOf('id="upgradeBanner"'),
+         html.indexOf('id="upgradeBanner"') + 1200)),
+       "with somewhere to complain inside the banner itself");
+  }
 }
 
 const VOL_FIX = __page.VOL_PARTS;
